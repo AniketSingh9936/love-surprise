@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LoveSurprise Creator ❤️</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    min-height:100vh;
+    font-family:Arial,sans-serif;
+    background:
+        radial-gradient(circle at top,#5d1740,#160713 55%,#050107);
+    color:white;
+    padding:30px 15px;
+}
+
+.container{
+    width:min(700px,100%);
+    margin:auto;
+}
+
+.header{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.header h1{
+    font-size:clamp(35px,8vw,60px);
+    margin-bottom:8px;
+}
+
+.header p{
+    color:#e8cbd8;
+}
+
+.card{
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.15);
+    backdrop-filter:blur(20px);
+    border-radius:25px;
+    padding:25px;
+    box-shadow:0 25px 70px rgba(0,0,0,.35);
+}
+
+.field{
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:bold;
+}
+
+input,
+textarea{
+    width:100%;
+    padding:15px;
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,.15);
+    background:rgba(0,0,0,.25);
+    color:white;
+    outline:none;
+    font-size:15px;
+}
+
+textarea{
+    min-height:130px;
+    resize:vertical;
+}
+
+input:focus,
+textarea:focus{
+    border-color:#ff6fa5;
+    box-shadow:0 0 0 3px rgba(255,80,150,.12);
+}
+
+button{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff4f91,
+            #a72862
+        );
+
+    box-shadow:
+        0 15px 35px rgba(255,50,130,.25);
+
+    transition:.25s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+}
+
+button:disabled{
+    opacity:.6;
+    cursor:not-allowed;
+}
+
+.status{
+    margin-top:20px;
+    padding:15px;
+    border-radius:14px;
+    display:none;
+    line-height:1.6;
+}
+
+.success{
+    display:block;
+    background:rgba(0,255,150,.1);
+    border:1px solid rgba(0,255,150,.3);
+    color:#aaffd9;
+}
+
+.error{
+    display:block;
+    background:rgba(255,50,80,.1);
+    border:1px solid rgba(255,50,80,.3);
+    color:#ffb4c2;
+}
+
+.result{
+    margin-top:20px;
+    display:none;
+}
+
+.result input{
+    margin-top:8px;
+}
+
+.copy-btn{
+    margin-top:10px;
+    background:rgba(255,255,255,.12);
+    box-shadow:none;
+}
+
+.small{
+    color:#cdaebe;
+    font-size:13px;
+    margin-top:8px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <h1>LoveSurprise ❤️</h1>
+
+        <p>
+            Create your own romantic surprise
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="field">
+
+            <label>
+                ❤️ Recipient's Name
+            </label>
+
+            <input
+                id="recipientName"
+                type="text"
+                placeholder="e.g. Anisha">
+
+        </div>
+
+
+        <div class="field">
+
+            <label>
+                👤 Your Name
+            </label>
+
+            <input
+                id="creatorName"
+                type="text"
+                placeholder="e.g. Aniket">
+
+        </div>
+
+
+        <div class="field">
+
+            <label>
+                💌 Your Message
+            </label>
+
+            <textarea
+                id="message"
+                placeholder="Write something special..."></textarea>
+
+        </div>
+
+
+        <div class="field">
+
+            <label>
+                🔐 Secret Password
+            </label>
+
+            <input
+                id="password"
+                type="text"
+                placeholder="e.g. love">
+
+        </div>
+
+
+        <div class="field">
+
+            <label>
+                📅 Special Date
+            </label>
+
+            <input
+                id="relationshipDate"
+                type="date">
+
+        </div>
+
+
+        <button
+            id="createBtn"
+            onclick="createSurprise()">
+
+            ❤️ CREATE MY SURPRISE
+
+        </button>
+
+
+        <div
+            id="status"
+            class="status">
+        </div>
+
+
+        <div
+            id="result"
+            class="result">
+
+            <strong>
+                🎉 Your surprise is ready!
+            </strong>
+
+            <p class="small">
+                Your unique surprise ID:
+            </p>
+
+            <input
+                id="surpriseId"
+                readonly>
+
+            <button
+                class="copy-btn"
+                onclick="copyId()">
+
+                📋 Copy Surprise ID
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   SUPABASE CONNECTION
+===================================================== */
+
+const SUPABASE_URL =
+    "https://cklpqbbougwqbwlxuago.supabase.co";
+
+
+const SUPABASE_PUBLISHABLE_KEY =
+    "sb_publishable_3Yr2W-mxT300sViU6z5tyA_kzO7Q9DN";
+
+
+const supabaseClient =
+    window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_PUBLISHABLE_KEY
+    );
+
+
+/* =====================================================
+   GENERATE RANDOM SLUG
+===================================================== */
+
+function generateSlug(){
+
+    const characters =
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+
+    let result = "";
+
+    for(let i=0;i<10;i++){
+
+        result +=
+            characters.charAt(
+                Math.floor(
+                    Math.random() *
+                    characters.length
+                )
+            );
+
+    }
+
+    return result;
+
+}
+
+
+/* =====================================================
+   CREATE SURPRISE
+===================================================== */
+
+async function createSurprise(){
+
+    const recipient =
+        document
+        .getElementById("recipientName")
+        .value
+        .trim();
+
+
+    const creator =
+        document
+        .getElementById("creatorName")
+        .value
+        .trim();
+
+
+    const message =
+        document
+        .getElementById("message")
+        .value
+        .trim();
+
+
+    const password =
+        document
+        .getElementById("password")
+        .value
+        .trim();
+
+
+    const date =
+        document
+        .getElementById("relationshipDate")
+        .value;
+
+
+    const status =
+        document
+        .getElementById("status");
+
+
+    const button =
+        document
+        .getElementById("createBtn");
+
+
+    /* VALIDATION */
+
+    if(!recipient){
+
+        showStatus(
+            "Please enter recipient's name ❤️",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    if(!creator){
+
+        showStatus(
+            "Please enter your name.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    if(!message){
+
+        showStatus(
+            "Please write a message.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    /* BUTTON LOADING */
+
+    button.disabled = true;
+
+    button.innerText =
+        "Creating your surprise... ❤️";
+
+
+    status.style.display =
+        "none";
+
+
+    try{
+
+        const slug =
+            generateSlug();
+
+
+        const {
+            data,
+            error
+        } =
+        await supabaseClient
+        .from("surprises")
+        .insert({
+
+            slug:
+                slug,
+
+            recipient_name:
+                recipient,
+
+            creator_name:
+                creator,
+
+            main_message:
+                message,
+
+            secret_password:
+                password ||
+                "love",
+
+            relationship_date:
+                date ||
+                null,
+
+            theme:
+                "romantic",
+
+            is_published:
+                true
+
+        })
+        .select()
+        .single();
+
+
+        if(error){
+
+            throw error;
+
+        }
+
+
+        /* SUCCESS */
+
+        showStatus(
+            "Surprise created successfully! ❤️",
+            "success"
+        );
+
+
+        document
+            .getElementById("result")
+            .style.display =
+                "block";
+
+
+        document
+            .getElementById("surpriseId")
+            .value =
+                slug;
+
+
+    }catch(error){
+
+        console.error(error);
+
+        showStatus(
+            "Something went wrong: " +
+            error.message,
+            "error"
+        );
+
+    }
+
+
+    button.disabled =
+        false;
+
+    button.innerText =
+        "❤️ CREATE MY SURPRISE";
+
+}
+
+
+/* =====================================================
+   STATUS
+===================================================== */
+
+function showStatus(
+    message,
+    type
+){
+
+    const status =
+        document
+        .getElementById("status");
+
+
+    status.innerText =
+        message;
+
+
+    status.className =
+        "status " + type;
+
+
+    status.style.display =
+        "block";
+
+}
+
+
+/* =====================================================
+   COPY ID
+===================================================== */
+
+async function copyId(){
+
+    const input =
+        document
+        .getElementById("surpriseId");
+
+
+    await navigator
+        .clipboard
+        .writeText(
+            input.value
+        );
+
+
+    showStatus(
+        "Surprise ID copied! ❤️",
+        "success"
+    );
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LoveSurprise ❤️</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:20px;font-family:Arial,sans-serif;color:white;
+  background:radial-gradient(circle at top,#5d1740,#160713 55%,#050107);
+}
+.card{
+  width:min(650px,100%);padding:30px;border-radius:28px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);
+  backdrop-filter:blur(20px);box-shadow:0 25px 70px rgba(0,0,0,.4);
+  text-align:center;
+}
+h1{font-size:clamp(34px,8vw,58px);margin-bottom:12px}
+.subtitle{color:#e8cbd8;margin-bottom:25px}
+input,button{
+  width:100%;padding:15px;border-radius:15px;font-size:16px;
+}
+input{
+  border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.25);
+  color:white;outline:none;margin:10px 0 12px;
+}
+button{
+  border:0;cursor:pointer;color:white;font-weight:bold;
+  background:linear-gradient(135deg,#ff4f91,#a72862);
+  box-shadow:0 15px 35px rgba(255,50,130,.25);
+}
+.message{
+  margin-top:25px;padding:25px;border-radius:20px;
+  background:rgba(255,255,255,.06);line-height:1.8;
+  font-size:18px;white-space:pre-wrap;
+}
+.hidden{display:none}
+.error{margin-top:15px;color:#ffb4c2}
+.meta{margin-top:20px;color:#cdaebe;font-size:14px}
+</style>
+</head>
+<body>
+<div class="card">
+  <div id="loading">
+    <h1>💌 LoveSurprise</h1>
+    <p class="subtitle">Loading your surprise...</p>
+  </div>
+
+  <div id="passwordBox" class="hidden">
+    <h1>🔐</h1>
+    <h2 id="recipientTitle">A surprise for you ❤️</h2>
+    <p class="subtitle">Enter the secret password to open it.</p>
+    <input id="password" type="password" placeholder="Secret password">
+    <button onclick="openSurprise()">💖 OPEN MY SURPRISE</button>
+    <p id="error" class="error"></p>
+  </div>
+
+  <div id="surpriseBox" class="hidden">
+    <h1>💖</h1>
+    <h2 id="greeting"></h2>
+    <div id="message" class="message"></div>
+    <div id="meta" class="meta"></div>
+  </div>
+</div>
+
+<script>
+const SUPABASE_URL = "https://cklpqbbougwqbwlxuago.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_3Yr2W-mxT300sViU6z5tyA_kzO7Q9DN";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+let surprise = null;
+
+function getSlug(){
+  const params = new URLSearchParams(window.location.search);
+  return params.get("id");
+}
+
+async function loadSurprise(){
+  const slug = getSlug();
+
+  if(!slug){
+    document.getElementById("loading").innerHTML =
+      "<h1>💔</h1><p class='subtitle'>No surprise ID was provided.</p>";
+    return;
+  }
+
+  const {data,error} = await supabaseClient
+    .from("surprises")
+    .select("slug,recipient_name,creator_name,main_message,secret_password,relationship_date")
+    .eq("slug",slug)
+    .eq("is_published",true)
+    .maybeSingle();
+
+  if(error || !data){
+    document.getElementById("loading").innerHTML =
+      "<h1>💔</h1><p class='subtitle'>Surprise not found.</p>";
+    return;
+  }
+
+  surprise = data;
+  document.getElementById("loading").classList.add("hidden");
+  document.getElementById("passwordBox").classList.remove("hidden");
+  document.getElementById("recipientTitle").textContent =
+    `A surprise for ${data.recipient_name} ❤️`;
+}
+
+function openSurprise(){
+  const entered = document.getElementById("password").value;
+  const error = document.getElementById("error");
+
+  if(entered !== surprise.secret_password){
+    error.textContent = "Wrong password. Try again ❤️";
+    return;
+  }
+
+  error.textContent = "";
+  document.getElementById("passwordBox").classList.add("hidden");
+  document.getElementById("surpriseBox").classList.remove("hidden");
+
+  document.getElementById("greeting").textContent =
+    `For ${surprise.recipient_name}, with love from ${surprise.creator_name} ❤️`;
+
+  document.getElementById("message").textContent = surprise.main_message;
+
+  document.getElementById("meta").textContent =
+    surprise.relationship_date
+      ? `A special date: ${surprise.relationship_date}`
+      : "Made with LoveSurprise 💕";
+}
+
+loadSurprise();
+</script>
+</body>
+</html>
