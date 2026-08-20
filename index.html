@@ -2,85 +2,485 @@
 <html lang="en">
 
 <head>
-
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>LoveSurprise ❤️</title>
+<title>Our Little Love Story ❤️</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
 *{
-    box-sizing:border-box;
     margin:0;
     padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
 }
 
 body{
-    min-height:100vh;
-    font-family:Arial,sans-serif;
-
-    background:
-        radial-gradient(
-            circle at top,
-            #5d1740,
-            #160713 55%,
-            #050107
-        );
-
+    font-family:'Poppins',sans-serif;
+    background:#08030a;
     color:white;
-    padding:30px 15px;
+    overflow:hidden;
 }
 
-.container{
-    width:min(800px,100%);
-    margin:auto;
-}
+/* ================================
+   PASSWORD SCREEN
+================================ */
 
-.card{
-    background:rgba(255,255,255,.08);
-
-    border:
-        1px solid
-        rgba(255,255,255,.15);
-
-    backdrop-filter:blur(20px);
-
-    border-radius:25px;
-
-    padding:30px;
-
-    box-shadow:
-        0 25px 70px
-        rgba(0,0,0,.35);
-
-    text-align:center;
-}
-
-/* ==============================
-   LOADING
-============================== */
-
-.loading{
-    min-height:400px;
+#passwordScreen{
+    position:fixed;
+    inset:0;
 
     display:flex;
     align-items:center;
     justify-content:center;
 
-    flex-direction:column;
+    padding:20px;
 
-    gap:15px;
+    background:
+    radial-gradient(
+        circle at center,
+        #641c42,
+        #160611 60%,
+        #050105
+    );
 
-    font-size:18px;
+    z-index:1000;
+}
+
+.password-card{
+    width:min(430px,92vw);
+
+    text-align:center;
+
+    padding:35px 25px;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.2);
+
+    backdrop-filter:blur(20px);
+
+    border-radius:28px;
+
+    box-shadow:
+    0 25px 70px rgba(0,0,0,.5);
+}
+
+.password-lock{
+    font-size:80px;
+
+    animation:pulse 1.5s infinite;
+}
+
+.password-card h1{
+    font-family:'Dancing Script',cursive;
+
+    font-size:50px;
+
+    margin:10px 0;
+}
+
+.password-card p{
+    font-size:14px;
+
+    line-height:1.7;
+
+    opacity:.9;
+}
+
+.password-input{
+    width:min(280px,90%);
+
+    height:52px;
+
+    margin:22px auto 10px;
+
+    display:block;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:30px;
+
+    text-align:center;
+
+    font-size:16px;
+
+    padding:10px 18px;
+}
+
+.unlock-btn{
+    padding:14px 28px;
+
+    border:none;
+
+    border-radius:30px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #ff4f91,
+        #a72862
+    );
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    margin-top:8px;
+}
+
+.password-error{
+    color:#ff9abf;
+
+    min-height:25px;
+
+    margin-top:12px;
+
+    font-size:14px;
+}
+
+
+/* ================================
+   LOADING
+================================ */
+
+#loadingScreen{
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:#08030a;
+
+    z-index:2000;
+
+    text-align:center;
 }
 
 .loading-heart{
-    font-size:55px;
+    font-size:65px;
+
     animation:pulse 1.2s infinite;
+}
+
+.loading-text{
+    margin-top:15px;
+
+    color:#e8cbd8;
+}
+
+
+/* ================================
+   STORY
+================================ */
+
+#story{
+    display:none;
+}
+
+.slide{
+
+    position:absolute;
+
+    inset:0;
+
+    width:100%;
+
+    height:100dvh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    padding:25px 18px;
+
+    left:100%;
+
+    transition:left .7s ease-in-out;
+
+    overflow:hidden;
+}
+
+.slide.active{
+    left:0;
+}
+
+.slide.previous{
+    left:-100%;
+}
+
+
+/* ================================
+   BACKGROUNDS
+================================ */
+
+#slide1{
+    background:
+    radial-gradient(circle at center,#50142f,#160610 60%,#050105);
+}
+
+#slide2{
+    background:
+    radial-gradient(circle at center,#641c42,#160611);
+}
+
+#slide3{
+    background:
+    linear-gradient(135deg,#21091a,#601c45,#180713);
+}
+
+#slide4{
+    background:
+    radial-gradient(circle,#5c1638,#170610);
+}
+
+#slide5{
+    background:
+    radial-gradient(circle at center,#2b1648,#08030d);
+}
+
+#slide6{
+    background:
+    linear-gradient(135deg,#31091f,#731b4b,#1a0713);
+}
+
+#slide7{
+    background:
+    radial-gradient(circle,#461a35,#10050c);
+}
+
+#slide8{
+    background:
+    linear-gradient(135deg,#1d0614,#5b1739,#17040d);
+}
+
+#slide9{
+    background:
+    radial-gradient(circle,#35113d,#09030d);
+}
+
+#slide10{
+    background:
+    radial-gradient(circle at center,#741d4c,#260718,#050105);
+}
+
+
+/* ================================
+   CONTENT
+================================ */
+
+.content{
+
+    width:100%;
+
+    max-width:850px;
+
+    position:relative;
+
+    z-index:5;
+
+    margin:auto;
+
+    padding:15px 0;
+}
+
+h1{
+
+    font-family:'Dancing Script',cursive;
+
+    font-size:clamp(42px,10vw,85px);
+
+    line-height:1.05;
+
+    margin-bottom:12px;
+}
+
+h2{
+
+    font-family:'Dancing Script',cursive;
+
+    font-size:clamp(36px,9vw,65px);
+
+    line-height:1.1;
+
+    margin-bottom:14px;
+}
+
+p{
+
+    font-size:16px;
+
+    line-height:1.7;
+
+    opacity:.92;
+
+    max-width:650px;
+
+    margin:auto;
+}
+
+
+/* ================================
+   BUTTON
+================================ */
+
+.next-btn{
+
+    margin-top:25px;
+
+    padding:13px 27px;
+
+    min-height:48px;
+
+    border:none;
+
+    border-radius:40px;
+
+    background:rgba(255,255,255,.15);
+
+    color:white;
+
+    border:1px solid rgba(255,255,255,.3);
+
+    backdrop-filter:blur(10px);
+
+    cursor:pointer;
+
+    font-size:15px;
+
+    font-weight:500;
+
+    transition:.3s;
+}
+
+.next-btn:hover{
+
+    transform:scale(1.05);
+
+    background:rgba(255,255,255,.3);
+
+    box-shadow:
+    0 0 30px rgba(255,80,150,.5);
+}
+
+
+/* ================================
+   TEDDY
+================================ */
+
+.teddy{
+
+    font-size:clamp(100px,28vw,150px);
+
+    cursor:pointer;
+
+    display:inline-block;
+
+    animation:teddyFloat 2.5s infinite ease-in-out;
+
+    filter:
+    drop-shadow(
+        0 15px 20px rgba(0,0,0,.4)
+    );
+
+    line-height:1;
+
+    margin:18px 0;
+}
+
+@keyframes teddyFloat{
+
+    0%,100%{
+        transform:
+        translateY(0)
+        rotate(-3deg);
+    }
+
+    50%{
+        transform:
+        translateY(-15px)
+        rotate(3deg);
+    }
+}
+
+
+/* ================================
+   HEARTS
+================================ */
+
+.heart{
+
+    position:fixed;
+
+    bottom:-50px;
+
+    pointer-events:none;
+
+    z-index:50;
+
+    animation:heartRise linear forwards;
+}
+
+@keyframes heartRise{
+
+    0%{
+        transform:
+        translateY(0)
+        scale(.5);
+
+        opacity:1;
+    }
+
+    100%{
+        transform:
+        translateY(-110dvh)
+        scale(1.5)
+        rotate(360deg);
+
+        opacity:0;
+    }
+}
+
+
+/* ================================
+   ENVELOPE
+================================ */
+
+.envelope{
+
+    font-size:clamp(85px,25vw,130px);
+
+    cursor:pointer;
+
+    animation:pulse 1.5s infinite;
+
+    margin:18px 0;
+
+    line-height:1;
 }
 
 @keyframes pulse{
@@ -90,442 +490,597 @@ body{
     }
 
     50%{
-        transform:scale(1.15);
+        transform:scale(1.1);
     }
-
 }
 
-/* ==============================
-   PASSWORD SCREEN
-============================== */
 
-.password-screen{
-    min-height:400px;
+/* ================================
+   SECRET
+================================ */
 
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    flex-direction:column;
-
-    gap:18px;
-}
-
-.lock{
-    font-size:65px;
-
-    animation:pulse 1.5s infinite;
-}
-
-.password-title{
-    font-size:30px;
-    margin-bottom:5px;
-}
-
-.password-subtitle{
-    color:#e8cbd8;
-    line-height:1.6;
-    max-width:500px;
-}
-
-.password-box{
-    width:100%;
-    max-width:400px;
-
-    margin-top:10px;
-}
-
-.password-box input{
+.secret-message{
 
     width:100%;
 
-    padding:16px 18px;
+    max-width:600px;
 
-    border-radius:15px;
+    margin:15px auto;
 
-    border:
-        1px solid
-        rgba(255,255,255,.2);
-
-    background:
-        rgba(0,0,0,.3);
-
-    color:white;
-
-    outline:none;
-
-    font-size:16px;
-
-    text-align:center;
-
-}
-
-.password-box input:focus{
-
-    border-color:#ff6fa5;
-
-    box-shadow:
-        0 0 0 3px
-        rgba(255,80,150,.12);
-
-}
-
-.unlock-btn{
-
-    width:100%;
-
-    padding:16px;
-
-    margin-top:12px;
-
-    border:none;
-
-    border-radius:30px;
-
-    cursor:pointer;
-
-    color:white;
-
-    font-size:16px;
-
-    font-weight:bold;
-
-    background:
-        linear-gradient(
-            135deg,
-            #ff4f91,
-            #a72862
-        );
-
-    box-shadow:
-        0 15px 35px
-        rgba(255,50,130,.25);
-
-    transition:.25s;
-
-}
-
-.unlock-btn:hover{
-    transform:translateY(-2px);
-}
-
-.unlock-btn:disabled{
-    opacity:.6;
-    cursor:not-allowed;
-}
-
-.password-error{
-
-    min-height:24px;
-
-    margin-top:12px;
-
-    color:#ff9fbd;
-
-    font-size:14px;
-
-}
-
-/* ==============================
-   MAIN CONTENT
-============================== */
-
-.title{
-
-    font-size:
-        clamp(25px,6vw,38px);
-
-    margin-bottom:25px;
-
-    line-height:1.3;
-}
-
-.title small{
-    font-size:18px;
-}
-
-.message{
-
-    background:
-        rgba(255,255,255,.08);
+    padding:20px;
 
     border-radius:20px;
 
-    padding:25px;
+    background:rgba(255,255,255,.08);
 
-    margin-bottom:20px;
+    border:1px solid rgba(255,255,255,.15);
 
-    font-size:18px;
+    backdrop-filter:blur(15px);
 
-    line-height:1.7;
-
-    white-space:pre-wrap;
+    display:none;
 }
 
-.date{
-
-    color:#e8cbd8;
-
-    margin-top:20px;
-
-    font-size:15px;
+.secret-message.show{
+    display:block;
 }
 
-.creator{
-    color:#ffb3d0;
-}
 
-/* ==============================
+/* ================================
    PHOTOS
-============================== */
+================================ */
 
-.photo-section{
-    margin-top:30px;
-}
-
-.photo-heading{
-    font-size:22px;
-    margin-bottom:18px;
-}
-
-.photo-grid{
-
-    display:grid;
-
-    grid-template-columns:
-        repeat(2,1fr);
-
-    gap:15px;
-}
-
-.photo-card{
-
-    position:relative;
-
-    overflow:hidden;
-
-    border-radius:18px;
-
-    background:#140912;
-
-    border:
-        1px solid
-        rgba(255,255,255,.15);
-
-    cursor:pointer;
-
-    min-height:200px;
-}
-
-.photo-card img{
+.photos{
 
     width:100%;
 
-    height:300px;
+    display:flex;
 
-    display:block;
+    justify-content:center;
+
+    align-items:center;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+
+    margin-top:20px;
+}
+
+.photo{
+
+    width:min(27vw,180px);
+
+    height:min(34vw,220px);
 
     object-fit:cover;
+
+    border-radius:16px;
+
+    cursor:pointer;
+
+    border:
+    2px solid rgba(255,255,255,.4);
+
+    transition:.3s;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,.4);
+}
+
+.photo:hover{
+
+    transform:
+    scale(1.05)
+    rotate(-2deg);
+}
+
+
+/* ================================
+   LOVE ICONS
+================================ */
+
+.love-icons{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:14px;
+
+    flex-wrap:wrap;
+
+    margin:25px auto 0;
+}
+
+.love-icon{
+
+    width:64px;
+
+    height:64px;
+
+    border-radius:50%;
+
+    border:1px solid rgba(255,255,255,.3);
+
+    background:rgba(255,255,255,.12);
+
+    font-size:27px;
+
+    cursor:pointer;
+
+    color:white;
 
     transition:.3s;
 }
 
-.photo-card:hover img{
-    transform:scale(1.04);
+.love-icon:hover{
+
+    transform:
+    translateY(-7px)
+    scale(1.08);
+
+    box-shadow:
+    0 0 25px rgba(255,80,160,.5);
 }
 
-.photo-error{
 
-    min-height:200px;
+/* ================================
+   GIFTS
+================================ */
+
+.gifts{
 
     display:flex;
 
-    align-items:center;
-
     justify-content:center;
 
-    padding:20px;
+    align-items:center;
 
-    color:#ff9fbd;
+    gap:14px;
 
-    text-align:center;
+    flex-wrap:wrap;
+
+    margin-top:25px;
 }
 
-/* ==============================
-   ERROR
-============================== */
+.gift{
 
-.error{
+    width:120px;
 
-    min-height:300px;
+    height:130px;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,.1);
+
+    border:
+    1px solid rgba(255,255,255,.2);
 
     display:flex;
 
-    align-items:center;
-
     justify-content:center;
 
-    flex-direction:column;
+    align-items:center;
 
-    gap:20px;
-}
-
-.error-heart{
     font-size:60px;
+
+    cursor:pointer;
+
+    transition:.3s;
 }
 
-/* ==============================
-   LIGHTBOX
-============================== */
+.gift:hover{
 
-.lightbox{
+    transform:
+    translateY(-10px)
+    scale(1.05);
+}
+
+
+/* ================================
+   TIMELINE
+================================ */
+
+.timeline{
+
+    width:100%;
+
+    max-width:600px;
+
+    margin:20px auto;
+
+    text-align:left;
+}
+
+.memory{
+
+    padding:13px 16px;
+
+    margin:11px 0;
+
+    border-left:
+    3px solid #ff6b9d;
+
+    background:
+    rgba(255,255,255,.07);
+
+    border-radius:
+    0 14px 14px 0;
+
+    font-size:14px;
+
+    line-height:1.6;
+}
+
+
+/* ================================
+   COUNTER
+================================ */
+
+.counter{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:8px;
+
+    flex-wrap:wrap;
+
+    margin-top:25px;
+}
+
+.time{
+
+    width:clamp(65px,20vw,100px);
+
+    padding:15px 6px;
+
+    border-radius:16px;
+
+    background:
+    rgba(255,255,255,.1);
+}
+
+.time span{
+
+    display:block;
+
+    font-size:
+    clamp(22px,7vw,30px);
+
+    font-weight:bold;
+}
+
+.time small{
+
+    font-size:11px;
+
+    opacity:.7;
+}
+
+
+/* ================================
+   FINAL HEART
+================================ */
+
+.big-heart{
+
+    font-size:
+    clamp(100px,35vw,180px);
+
+    line-height:1;
+
+    animation:bigHeart 1.2s infinite;
+
+    margin-bottom:10px;
+}
+
+@keyframes bigHeart{
+
+    0%,100%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.15);
+    }
+}
+
+
+/* ================================
+   POPUP
+================================ */
+
+.popup{
 
     position:fixed;
 
     inset:0;
 
-    background:
-        rgba(0,0,0,.92);
-
     display:none;
-
-    align-items:center;
 
     justify-content:center;
 
-    z-index:9999;
+    align-items:center;
+
+    background:
+    rgba(0,0,0,.75);
+
+    z-index:100;
 
     padding:20px;
 }
 
-.lightbox.show{
+.popup.show{
     display:flex;
 }
 
-.lightbox img{
+.popup-box{
 
-    max-width:95vw;
+    width:min(450px,92vw);
 
-    max-height:90vh;
+    padding:27px 22px;
 
-    object-fit:contain;
+    background:
+    linear-gradient(
+        135deg,
+        #fff,
+        #ffe8f1
+    );
 
-    border-radius:15px;
+    color:#55142f;
+
+    border-radius:22px;
+
+    text-align:center;
+}
+
+.popup-box h2{
+
+    font-size:
+    clamp(32px,9vw,40px);
+}
+
+.popup-box p{
+
+    color:#55142f;
+
+    font-size:14px;
 }
 
 .close{
 
-    position:absolute;
+    margin-top:18px;
 
-    top:20px;
+    padding:10px 25px;
 
-    right:25px;
+    border:none;
 
-    font-size:35px;
+    border-radius:20px;
 
-    cursor:pointer;
+    background:#e83e78;
 
     color:white;
+
+    cursor:pointer;
 }
 
-/* ==============================
+
+/* ================================
+   SPARKLES
+================================ */
+
+.sparkle{
+
+    position:fixed;
+
+    pointer-events:none;
+
+    z-index:80;
+
+    animation:sparkle .8s forwards;
+}
+
+@keyframes sparkle{
+
+    0%{
+        transform:scale(0);
+
+        opacity:1;
+    }
+
+    100%{
+        transform:
+        scale(2)
+        translateY(-50px);
+
+        opacity:0;
+    }
+}
+
+
+/* ================================
    MOBILE
-============================== */
+================================ */
 
 @media(max-width:600px){
 
-    body{
-        padding:15px 10px;
+    .slide{
+
+        padding:
+        20px 14px;
     }
 
-    .card{
-        padding:20px;
+    .content{
+
+        max-height:
+        calc(100dvh - 35px);
+
+        overflow-y:auto;
+
+        scrollbar-width:none;
     }
 
-    .photo-grid{
-        grid-template-columns:1fr;
+    .content::-webkit-scrollbar{
+        display:none;
     }
 
-    .photo-card img{
-        height:350px;
+    p{
+
+        font-size:14px;
+
+        line-height:1.6;
     }
 
-    .password-title{
-        font-size:26px;
+    .next-btn{
+
+        margin-top:18px;
+    }
+
+    .teddy{
+
+        font-size:100px;
+
+        margin:12px 0;
+    }
+
+    .photo{
+
+        width:
+        calc(33.333% - 7px);
+
+        height:145px;
+    }
+
+    .love-icons{
+        gap:10px;
+    }
+
+    .love-icon{
+
+        width:58px;
+
+        height:58px;
+
+        font-size:24px;
+    }
+
+    .gift{
+
+        width:88px;
+
+        height:95px;
+
+        font-size:45px;
+    }
+
+    .memory{
+
+        font-size:13px;
+    }
+
+    .time{
+
+        width:70px;
+
+        padding:13px 4px;
+    }
+
+}
+
+
+/* ================================
+   VERY SMALL
+================================ */
+
+@media(max-width:380px){
+
+    .password-card h1{
+        font-size:42px;
+    }
+
+    .teddy{
+        font-size:90px;
+    }
+
+    .photo{
+        height:125px;
     }
 
 }
 
 </style>
-
 </head>
+
 
 <body>
 
-<div class="container">
 
-
-<!-- ==============================
+<!-- ================================
      LOADING
-============================== -->
+================================ -->
 
-<div
-    id="loading"
-    class="card loading"
->
-
-    <div class="loading-heart">
-        ❤️
-    </div>
+<div id="loadingScreen">
 
     <div>
-        Opening your surprise...
+
+        <div class="loading-heart">
+            ❤️
+        </div>
+
+        <div class="loading-text">
+            Opening your surprise...
+        </div>
+
     </div>
 
 </div>
 
 
-<!-- ==============================
+
+<!-- ================================
      PASSWORD SCREEN
-============================== -->
+================================ -->
 
 <div
     id="passwordScreen"
-    class="card password-screen"
     style="display:none;"
 >
 
-    <div class="lock">
-        🔐
-    </div>
+    <div class="password-card">
 
-    <div class="password-title">
-        A Secret Surprise ❤️
-    </div>
+        <div class="password-lock">
+            🔐
+        </div>
 
-    <div class="password-subtitle">
-        Someone special created this surprise just for you.
-        <br>
-        Enter the secret password to unlock it.
-    </div>
+        <h1>
+            Secret Room
+        </h1>
 
-    <div class="password-box">
+        <p>
+            This surprise is only for someone special. ❤️
+        </p>
 
         <input
-            id="passwordInput"
+            id="gatePassword"
+            class="password-input"
             type="password"
             placeholder="Enter secret password"
             autocomplete="off"
         >
 
+        <br>
+
         <button
-            id="unlockBtn"
             class="unlock-btn"
             onclick="unlockSurprise()"
         >
-            ❤️ UNLOCK SURPRISE
+            Unlock My Surprise ❤️
         </button>
 
         <div
@@ -538,224 +1093,726 @@ body{
 </div>
 
 
-<!-- ==============================
-     CONTENT
-============================== -->
+
+<!-- ================================
+     ERROR
+================================ -->
 
 <div
-    id="content"
-    class="card"
+    id="errorScreen"
     style="display:none;"
 >
 
-    <div class="title">
+    <div class="password-card">
 
-        💖✨
-
-        <br>
-
-        <span id="recipientName"></span>
-
-        <br>
-
-        <small>
-            with love from
-        </small>
-
-        <br>
-
-        <span
-            id="creatorName"
-            class="creator"
-        ></span>
-
-        ❤️
-
-    </div>
-
-
-    <!-- MESSAGE -->
-
-    <div
-        id="message"
-        class="message"
-    ></div>
-
-
-    <!-- PHOTOS -->
-
-    <div
-        id="photoSection"
-        class="photo-section"
-        style="display:none;"
-    >
-
-        <div class="photo-heading">
-            📸 Our Memories ❤️
+        <div class="password-lock">
+            💔
         </div>
 
-        <div
-            id="photoGrid"
-            class="photo-grid"
-        ></div>
+        <h1>
+            Oops...
+        </h1>
+
+        <p id="errorText">
+            Surprise not found.
+        </p>
 
     </div>
-
-
-    <!-- DATE -->
-
-    <div
-        id="date"
-        class="date"
-    ></div>
 
 </div>
 
 
-<!-- ==============================
-     ERROR
-============================== -->
 
-<div
-    id="error"
-    class="card error"
-    style="display:none;"
+<!-- ================================
+     STORY
+================================ -->
+
+<div id="story">
+
+
+
+<!-- ================================
+     SLIDE 1
+================================ -->
+
+<section
+    class="slide active"
+    id="slide1"
 >
 
-    <div class="error-heart">
-        💔
-    </div>
+<div class="content">
 
-    <div id="errorMessage">
-        Surprise not found.
-    </div>
+<h1>
 
-</div>
+Hey,
+<span class="herName">
+You
+</span>
+❤️
 
-</div>
+</h1>
 
-
-<!-- ==============================
-     LIGHTBOX
-============================== -->
+<p id="typing">
+</p>
 
 <div
-    id="lightbox"
-    class="lightbox"
-    onclick="closeLightbox()"
+    class="teddy"
+    onclick="teddyStart()"
 >
+🧸
+</div>
 
-    <div
-        class="close"
-        onclick="closeLightbox()"
-    >
-        ×
-    </div>
+<p>
+There is a little surprise waiting for you...
+</p>
 
-    <img
-        id="lightboxImage"
-        src=""
-        alt="Memory"
-        onclick="event.stopPropagation()"
-    >
+<button
+    class="next-btn"
+    onclick="nextSlide()"
+>
+Open My Heart ❤️
+</button>
 
 </div>
+
+</section>
+
+
+
+<!-- ================================
+     SLIDE 2
+================================ -->
+
+<section
+    class="slide"
+    id="slide2"
+>
+
+<div class="content">
+
+<h2>
+A Little Secret 💌
+</h2>
+
+<p>
+I have been hiding something from you...
+</p>
+
+<div
+    class="envelope"
+    onclick="openSecret()"
+>
+💌
+</div>
+
+<div
+    class="secret-message"
+    id="secret1"
+>
+
+<p>
+
+You are one of the most beautiful
+parts of my life.
+
+<br><br>
+
+And yes...
+
+<br><br>
+
+I smile like an idiot whenever
+I see your name on my phone. 🥺❤️
+
+</p>
+
+</div>
+
+<button
+    class="next-btn"
+    onclick="nextSlide()"
+>
+Next Secret →
+</button>
+
+</div>
+
+</section>
+
+
+
+<!-- ================================
+     SLIDE 3
+================================ -->
+
+<section
+    class="slide"
+    id="slide3"
+>
+
+<div class="content">
+
+<h2>
+Do You Remember? 📸
+</h2>
+
+<p>
+Click on each picture...
+</p>
+
+<div
+    class="photos"
+    id="photoGrid"
+>
+</div>
+
+<button
+    class="next-btn"
+    onclick="nextSlide()"
+>
+Continue ❤️
+</button>
+
+</div>
+
+</section>
+
+
+
+<!-- ================================
+     SLIDE 4
+================================ -->
+
+<section
+    class="slide"
+    id="slide4"
+>
+
+<div class="content">
+
+<h2>
+Things I Love About You 💕
+</h2>
+
+<p>
+Don't click everything at once... 😏
+</p>
+
+<div class="love-icons">
+
+<button
+    class="love-icon"
+    onclick="loveReason(
+        'Your smile can literally change my mood. ❤️'
+    )"
+>
+❤️
+</button>
+
+<button
+    class="love-icon"
+    onclick="loveReason(
+        'Your cute little reactions are my weakness. 🥺'
+    )"
+>
+🥰
+</button>
+
+<button
+    class="love-icon"
+    onclick="loveReason(
+        'Even your angry face is kinda cute. 😂'
+    )"
+>
+😤
+</button>
+
+<button
+    class="love-icon"
+    onclick="loveReason(
+        'You make boring days feel special. 💕'
+    )"
+>
+✨
+</button>
+
+<button
+    class="love-icon"
+    onclick="loveReason(
+        'Simply because you are YOU. ❤️'
+    )"
+>
+💖
+</button>
+
+</div>
+
+<button
+    class="next-btn"
+    onclick="nextSlide()"
+>
+There is more... →
+</button>
+
+</div>
+
+</section>
+
+
+
+<!-- ================================
+     SLIDE 5
+================================ -->
+
+<section
+    class="slide"
+    id="slide5"
+>
+
+<div class="content">
+
+<h2>
+Choose Your Surprise 🎁
+</h2>
+
+<p>
+Only one can be opened at a time...
+</p>
+
+<div class="gifts">
+
+<div
+    class="gift"
+    onclick="gift(
+        '🌹',
+        'If I could give you one thing forever, it would be my love.'
+    )"
+>
+🌹
+</div>
+
+<div
+    class="gift"
+    onclick="gift(
+        '💌',
+        'You will always have a special place in my heart.'
+    )"
+>
+💌
+</div>
+
+<div
+    class="gift"
+    onclick="gift(
+        '🧸',
+        'Whenever you need a hug, imagine this teddy hugging you for me. 🧸❤️'
+    )"
+>
+🧸
+</div>
+
+</div>
+
+<button
+    class="next-btn"
+    onclick="nextSlide()"
+>
+Next →
+</button>
+
+</div>
+
+</section>
+
+
+
+<!-- ================================
+     SLIDE 6
+================================ -->
+
+<section
+    class="slide"
+    id="slide6"
+>
+
+<div class="content">
+
+<h2>
+Our Little Story 📖
+</h2>
+
+<div class="timeline">
+
+<div class="memory">
+
+<strong>
+Our Beginning ❤️
+</strong>
+
+<br>
+
+The day everything started...
+
+</div>
+
+
+<div class="memory">
+
+<strong>
+First Special Moment 🥺
+</strong>
+
+<br>
+
+A memory I'll always keep close
+to my heart.
+
+</div>
+
+
+<div class="memory">
+
+<strong>
+Today 💕
+</strong>
+
+<br>
+
+Still choosing you.
+
+Every single day.
+
+</div>
+
+</div>
+
+<button
+    class="next-btn"
+    onclick="nextSlide()"
+>
+Keep Going →
+</button>
+
+</div>
+
+</section>
+
+
+
+<!-- ================================
+     SLIDE 7
+================================ -->
+
+<section
+    class="slide"
+    id="slide7"
+>
+
+<div class="content">
+
+<h2>
+Time With You ⏳❤️
+</h2>
+
+<p>
+And I hope this counter keeps growing...
+</p>
+
+<div class="counter">
+
+<div class="time">
+
+<span id="days">
+0
+</span>
+
+<small>
+Days
+</small>
+
+</div>
+
+
+<div class="time">
+
+<span id="hours">
+0
+</span>
+
+<small>
+Hours
+</small>
+
+</div>
+
+
+<div class="time">
+
+<span id="minutes">
+0
+</span>
+
+<small>
+Minutes
+</small>
+
+</div>
+
+
+<div class="time">
+
+<span id="seconds">
+0
+</span>
+
+<small>
+Seconds
+</small>
+
+</div>
+
+</div>
+
+<button
+    class="next-btn"
+    onclick="nextSlide()"
+>
+One Last Secret →
+</button>
+
+</div>
+
+</section>
+
+
+
+<!-- ================================
+     SLIDE 8
+================================ -->
+
+<section
+    class="slide"
+    id="slide8"
+>
+
+<div class="content">
+
+<h2>
+Wait... 🤫
+</h2>
+
+<p id="almost">
+There is still one secret left.
+</p>
+
+<div
+    class="envelope"
+    onclick="finalSecret()"
+>
+💗
+</div>
+
+<p>
+Click the heart...
+</p>
+
+<button
+    class="next-btn"
+    onclick="nextSlide()"
+>
+I'm Ready ❤️
+</button>
+
+</div>
+
+</section>
+
+
+
+<!-- ================================
+     SLIDE 9
+================================ -->
+
+<section
+    class="slide"
+    id="slide9"
+>
+
+<div class="content">
+
+<h2>
+A Little More ❤️
+</h2>
+
+<p id="mainMessage">
+</p>
+
+<br>
+
+<p>
+Some feelings are too beautiful
+to fit into just a few words.
+</p>
+
+<button
+    class="next-btn"
+    onclick="nextSlide()"
+>
+Open My Heart →
+</button>
+
+</div>
+
+</section>
+
+
+
+<!-- ================================
+     SLIDE 10
+================================ -->
+
+<section
+    class="slide"
+    id="slide10"
+>
+
+<div class="content">
+
+<div class="big-heart">
+❤️
+</div>
+
+<h2>
+For My Favorite Person
+</h2>
+
+<p id="finalMessage">
+</p>
+
+<br>
+
+<p>
+
+<span class="herName">
+You
+</span>,
+
+<br><br>
+
+I don't know what the future looks like...
+
+<br>
+
+but I know that I'm really happy
+that you're a part of my life.
+
+<br><br>
+
+Thank you for being you. ❤️
+
+<br><br>
+
+<strong>
+
+Forever yours,
+
+<br>
+
+<span id="creatorName">
+Someone special
+</span>
+
+</strong>
+
+</p>
+
+</div>
+
+</section>
+
+</div>
+
+
+
+<!-- ================================
+     POPUP
+================================ -->
+
+<div
+    class="popup"
+    id="popup"
+>
+
+<div class="popup-box">
+
+<h2 id="popupTitle">
+❤️
+</h2>
+
+<p id="popupText">
+</p>
+
+<button
+    class="close"
+    onclick="closePopup()"
+>
+Close ❤️
+</button>
+
+</div>
+
+</div>
+
 
 
 <script>
 
-/* =====================================================
-   SUPABASE CONNECTION
-===================================================== */
+
+/* =================================================
+   SUPABASE
+================================================= */
 
 const SUPABASE_URL =
-    "https://cklpqbbougwqbwlxuago.supabase.co";
+"https://cklpqbbougwqbwlxuago.supabase.co";
+
 
 const SUPABASE_PUBLISHABLE_KEY =
-    "sb_publishable_3Yr2W-mxT300sViU6z5tyA_kzO7Q9DN";
+"sb_publishable_3Yr2W-mxT300sViU6z5tyA_kzO7Q9DN";
+
 
 const supabaseClient =
-    window.supabase.createClient(
-        SUPABASE_URL,
-        SUPABASE_PUBLISHABLE_KEY
-    );
-
-
-/* =====================================================
-   GET SURPRISE ID
-===================================================== */
-
-const params =
-    new URLSearchParams(
-        window.location.search
-    );
-
-const slug =
-    params.get("id");
-
-console.log(
-    "SURPRISE ID:",
-    slug
+window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
 );
 
 
-/* =====================================================
-   ELEMENTS
-===================================================== */
 
-const loading =
-    document.getElementById("loading");
+/* =================================================
+   URL ID
+================================================= */
 
-const passwordScreen =
-    document.getElementById("passwordScreen");
-
-const passwordInput =
-    document.getElementById("passwordInput");
-
-const unlockBtn =
-    document.getElementById("unlockBtn");
-
-const passwordError =
-    document.getElementById("passwordError");
-
-const content =
-    document.getElementById("content");
-
-const errorBox =
-    document.getElementById("error");
-
-const errorMessage =
-    document.getElementById("errorMessage");
-
-const recipientName =
-    document.getElementById("recipientName");
-
-const creatorName =
-    document.getElementById("creatorName");
-
-const message =
-    document.getElementById("message");
-
-const date =
-    document.getElementById("date");
-
-const photoSection =
-    document.getElementById("photoSection");
-
-const photoGrid =
-    document.getElementById("photoGrid");
+const params =
+new URLSearchParams(
+    window.location.search
+);
 
 
-/* =====================================================
-   STORE SURPRISE DATA
-===================================================== */
+const slug =
+params.get("id");
+
 
 let surpriseData = null;
 
+let currentSlide = 1;
 
-/* =====================================================
+let startDate = null;
+
+
+
+/* =================================================
    LOAD SURPRISE
-===================================================== */
+================================================= */
 
 async function loadSurprise(){
 
@@ -768,65 +1825,47 @@ async function loadSurprise(){
         return;
     }
 
-    try{
 
-        console.log(
-            "Loading surprise:",
-            slug
-        );
+    try{
 
         const {
             data,
             error
         } =
         await supabaseClient
-            .from("surprises")
-            .select(`
-                id,
-                slug,
-                recipient_name,
-                creator_name,
-                main_message,
-                secret_password,
-                relationship_date,
-                photo_urls,
-                theme,
-                is_published
-            `)
-            .eq(
-                "slug",
-                slug
-            )
-            .eq(
-                "is_published",
-                true
-            )
-            .maybeSingle();
 
+        .from("surprises")
 
-        console.log(
-            "SUPABASE DATA:",
-            data
-        );
+        .select(`
+            id,
+            slug,
+            recipient_name,
+            creator_name,
+            main_message,
+            secret_password,
+            relationship_date,
+            photo_urls,
+            theme,
+            is_published
+        `)
 
-        console.log(
-            "SUPABASE ERROR:",
-            error
-        );
+        .eq(
+            "slug",
+            slug
+        )
+
+        .eq(
+            "is_published",
+            true
+        )
+
+        .maybeSingle();
 
 
         if(error){
 
-            console.error(
-                "Supabase error:",
-                error
-            );
+            throw error;
 
-            showError(
-                error.message
-            );
-
-            return;
         }
 
 
@@ -840,44 +1879,105 @@ async function loadSurprise(){
         }
 
 
-        /*
-           Store data.
-           We DO NOT show the surprise yet.
-        */
-
-        surpriseData = data;
+        surpriseData =
+        data;
 
 
-        /*
-           Hide loading.
-           Show password screen.
-        */
+        /* DATE */
 
-        loading.style.display =
-            "none";
+        if(
+            data.relationship_date
+        ){
 
-        passwordScreen.style.display =
-            "flex";
+            startDate =
+            new Date(
+                data.relationship_date +
+                "T00:00:00"
+            );
+
+        }
 
 
-        /*
-           Automatically focus password box.
-        */
+        /* NAMES */
 
-        passwordInput.focus();
+        document
+        .querySelectorAll(".herName")
+        .forEach(
+            function(element){
+
+                element.textContent =
+                data.recipient_name ||
+                "You";
+
+            }
+        );
+
+
+        document
+        .getElementById(
+            "creatorName"
+        )
+        .textContent =
+        data.creator_name ||
+        "Someone special";
+
+
+        /* MESSAGE */
+
+        document
+        .getElementById(
+            "mainMessage"
+        )
+        .textContent =
+        data.main_message ||
+        "I made this little world just for you. ❤️";
+
+
+        document
+        .getElementById(
+            "finalMessage"
+        )
+        .textContent =
+        data.main_message ||
+        "I hope this little surprise made you smile. ❤️";
+
+
+        /* PHOTOS */
+
+        loadPhotos(
+            data.photo_urls
+        );
+
+
+        /* SHOW PASSWORD */
+
+        document
+        .getElementById(
+            "loadingScreen"
+        )
+        .style.display =
+        "none";
+
+
+        document
+        .getElementById(
+            "passwordScreen"
+        )
+        .style.display =
+        "flex";
 
 
     }
 
-    catch(err){
+    catch(error){
 
         console.error(
-            "Unexpected error:",
-            err
+            error
         );
 
+
         showError(
-            err.message ||
+            error.message ||
             "Something went wrong."
         );
 
@@ -886,96 +1986,141 @@ async function loadSurprise(){
 }
 
 
-/* =====================================================
-   UNLOCK SURPRISE
-===================================================== */
 
-function unlockSurprise(){
+/* =================================================
+   ERROR
+================================================= */
 
-    if(!surpriseData){
+function showError(
+    message
+){
 
-        passwordError.innerText =
-            "Surprise data is not loaded yet.";
-
-        return;
-    }
-
-
-    const enteredPassword =
-        passwordInput.value.trim();
+    document
+    .getElementById(
+        "loadingScreen"
+    )
+    .style.display =
+    "none";
 
 
-    if(!enteredPassword){
-
-        passwordError.innerText =
-            "Please enter the secret password ❤️";
-
-        return;
-    }
-
-
-    /*
-       Compare password.
-
-       Password is stored in Supabase
-       as secret_password.
-    */
-
-    if(
-        enteredPassword !==
-        String(
-            surpriseData.secret_password ||
-            "love"
-        )
-    ){
-
-        passwordError.innerText =
-            "Wrong password 💔 Try again.";
-
-        passwordInput.value = "";
-
-        passwordInput.focus();
-
-        return;
-    }
+    document
+    .getElementById(
+        "passwordScreen"
+    )
+    .style.display =
+    "none";
 
 
-    /*
-       PASSWORD CORRECT
-    */
-
-    passwordError.innerText =
-        "";
-
-    unlockBtn.disabled =
-        true;
-
-    unlockBtn.innerText =
-        "Opening your surprise... ❤️";
+    document
+    .getElementById(
+        "errorScreen"
+    )
+    .style.display =
+    "flex";
 
 
-    /*
-       Small animation delay
-       makes unlock feel smoother.
-    */
-
-    setTimeout(
-        function(){
-
-            showSurprise();
-
-        },
-        500
-    );
+    document
+    .getElementById(
+        "errorText"
+    )
+    .textContent =
+    message;
 
 }
 
 
-/* =====================================================
-   ENTER KEY SUPPORT
-===================================================== */
 
-passwordInput.addEventListener(
+/* =================================================
+   PASSWORD
+================================================= */
+
+function unlockSurprise(){
+
+    const input =
+    document
+    .getElementById(
+        "gatePassword"
+    );
+
+
+    const error =
+    document
+    .getElementById(
+        "passwordError"
+    );
+
+
+    const entered =
+    input.value
+    .trim()
+    .toLowerCase();
+
+
+    const correct =
+    (
+        surpriseData.secret_password ||
+        "love"
+    )
+    .trim()
+    .toLowerCase();
+
+
+    if(
+        entered !== correct
+    ){
+
+        error.textContent =
+        "Wrong password 😏 Try again.";
+
+        input.value = "";
+
+        createHearts(10);
+
+        return;
+    }
+
+
+    /* CORRECT */
+
+    error.textContent =
+    "";
+
+
+    document
+    .getElementById(
+        "passwordScreen"
+    )
+    .style.display =
+    "none";
+
+
+    document
+    .getElementById(
+        "story"
+    )
+    .style.display =
+    "block";
+
+
+    createHearts(35);
+
+    createPetals(12);
+
+    startTyping();
+
+    updateCounter();
+
+}
+
+
+
+/* ENTER KEY */
+
+document
+.getElementById(
+    "gatePassword"
+)
+.addEventListener(
     "keydown",
     function(event){
 
@@ -991,136 +2136,143 @@ passwordInput.addEventListener(
 );
 
 
-/* =====================================================
-   SHOW SURPRISE
-===================================================== */
 
-function showSurprise(){
+/* =================================================
+   SLIDES
+================================================= */
 
-    if(!surpriseData){
-        return;
-    }
-
-
-    /*
-       BASIC DATA
-    */
-
-    recipientName.textContent =
-        surpriseData.recipient_name ||
-        "You";
-
-
-    creatorName.textContent =
-        surpriseData.creator_name ||
-        "Someone special";
-
-
-    message.textContent =
-        surpriseData.main_message ||
-        "";
-
-
-    /*
-       DATE
-    */
+function nextSlide(){
 
     if(
-        surpriseData.relationship_date
+        currentSlide >= 10
     ){
 
-        date.textContent =
-            "A special date: " +
-            formatDate(
-                surpriseData.relationship_date
-            );
-
-        date.style.display =
-            "block";
-
-    }
-    else{
-
-        date.style.display =
-            "none";
+        return;
 
     }
 
 
-    /*
-       PHOTOS
-    */
-
-    loadPhotos(
-        surpriseData.photo_urls
+    const current =
+    document.getElementById(
+        "slide" +
+        currentSlide
     );
 
 
-    /*
-       HIDE PASSWORD
-       SHOW CONTENT
-    */
+    const next =
+    document.getElementById(
+        "slide" +
+        (currentSlide + 1)
+    );
 
-    passwordScreen.style.display =
-        "none";
 
-    content.style.display =
-        "block";
+    current.classList.remove(
+        "active"
+    );
+
+
+    current.classList.add(
+        "previous"
+    );
+
+
+    next.classList.add(
+        "active"
+    );
+
+
+    currentSlide++;
+
+
+    createHearts(8);
+
+    createPetals(4);
 
 }
 
 
-/* =====================================================
-   LOAD PHOTOS
-===================================================== */
 
-function loadPhotos(photoUrls){
+/* =================================================
+   TEDDY
+================================================= */
 
-    console.log(
-        "RAW PHOTO URLS:",
-        photoUrls
+function teddyStart(){
+
+    createHearts(25);
+
+
+    showPopup(
+        "🧸 Teddy Hug",
+        "If I could be there right now, I would give you the biggest hug. ❤️"
+    );
+
+}
+
+
+
+/* =================================================
+   SECRET
+================================================= */
+
+function openSecret(){
+
+    document
+    .getElementById(
+        "secret1"
+    )
+    .classList.add(
+        "show"
     );
 
 
-    photoGrid.innerHTML =
-        "";
+    createHearts(20);
+
+}
 
 
-    /*
-       NULL / EMPTY
-    */
+
+/* =================================================
+   PHOTOS
+================================================= */
+
+function loadPhotos(
+    photoUrls
+){
+
+    const grid =
+    document.getElementById(
+        "photoGrid"
+    );
+
+
+    grid.innerHTML = "";
+
 
     if(
-        photoUrls === null ||
-        photoUrls === undefined ||
-        photoUrls === ""
+        !photoUrls
     ){
 
-        photoSection.style.display =
-            "none";
-
         return;
+
     }
 
 
-    /*
-       JSON STRING
-    */
+    /* JSON STRING */
 
     if(
-        typeof photoUrls ===
-        "string"
+        typeof photoUrls === "string"
     ){
 
         try{
 
             photoUrls =
-                JSON.parse(
-                    photoUrls
-                );
+            JSON.parse(
+                photoUrls
+            );
 
         }
-        catch(e){
+
+        catch(error){
 
             if(
                 photoUrls.startsWith(
@@ -1133,6 +2285,7 @@ function loadPhotos(photoUrls){
                 ];
 
             }
+
             else{
 
                 photoUrls = [];
@@ -1144,147 +2297,108 @@ function loadPhotos(photoUrls){
     }
 
 
-    /*
-       OBJECT
-    */
+    /* OBJECT */
 
     if(
-        !Array.isArray(photoUrls) &&
-        typeof photoUrls ===
-        "object"
-    ){
-
-        photoUrls = [
+        !Array.isArray(
             photoUrls
-        ];
-
-    }
-
-
-    /*
-       CHECK ARRAY
-    */
-
-    if(
-        !Array.isArray(photoUrls) ||
-        photoUrls.length === 0
+        )
     ){
 
-        photoSection.style.display =
-            "none";
+        if(
+            typeof photoUrls === "object"
+        ){
 
-        return;
+            photoUrls = [
+                photoUrls
+            ];
+
+        }
+
+        else{
+
+            return;
+
+        }
+
     }
 
-
-    photoSection.style.display =
-        "block";
-
-
-    /*
-       CREATE PHOTO CARDS
-    */
 
     photoUrls.forEach(
         function(photo,index){
 
             let url =
-                photo;
+            photo;
 
-
-            /*
-               Handle object format
-            */
 
             if(
-                typeof photo ===
-                "object" &&
+                typeof photo === "object" &&
                 photo !== null
             ){
 
                 url =
-                    photo.url ||
-                    photo.publicUrl ||
-                    photo.public_url ||
-                    photo.path ||
-                    photo.src ||
-                    "";
+                photo.url ||
+                photo.publicUrl ||
+                photo.public_url ||
+                photo.path ||
+                photo.src ||
+                "";
 
             }
 
 
             if(!url){
+
                 return;
+
             }
 
 
-            const photoCard =
-                document.createElement(
-                    "div"
-                );
-
-            photoCard.className =
-                "photo-card";
-
-
-            const img =
-                document.createElement(
-                    "img"
-                );
-
-            img.src =
-                url;
-
-            img.alt =
-                "Memory " +
-                (index + 1);
-
-            img.loading =
-                "lazy";
-
-
-            /*
-               Image error
-            */
-
-            img.onerror =
-                function(){
-
-                    console.error(
-                        "IMAGE FAILED:",
-                        url
-                    );
-
-                    photoCard.innerHTML = `
-                        <div class="photo-error">
-                            ❤️<br><br>
-                            Image could not be loaded.
-                        </div>
-                    `;
-
-                };
-
-
-            /*
-               Lightbox
-            */
-
-            img.onclick =
-                function(){
-
-                    openLightbox(
-                        url
-                    );
-
-                };
-
-
-            photoCard.appendChild(
-                img
+            const image =
+            document.createElement(
+                "img"
             );
 
-            photoGrid.appendChild(
-                photoCard
+
+            image.className =
+            "photo";
+
+
+            image.src =
+            url;
+
+
+            image.alt =
+            "Memory " +
+            (index + 1);
+
+
+            image.loading =
+            "lazy";
+
+
+            image.onclick =
+            function(){
+
+                showPopup(
+                    "A Little Memory ❤️",
+                    "Some memories become special simply because you were there. 🥰"
+                );
+
+            };
+
+
+            image.onerror =
+            function(){
+
+                image.style.display =
+                "none";
+
+            };
+
+
+            grid.appendChild(
+                image
             );
 
         }
@@ -1293,134 +2407,374 @@ function loadPhotos(photoUrls){
 }
 
 
-/* =====================================================
-   FORMAT DATE
-===================================================== */
 
-function formatDate(
-    dateString
+/* =================================================
+   LOVE REASONS
+================================================= */
+
+function loveReason(
+    text
 ){
 
-    const d =
-        new Date(
-            dateString +
-            "T00:00:00"
+    showPopup(
+        "A Secret About You 💕",
+        text
+    );
+
+
+    createHearts(10);
+
+}
+
+
+
+/* =================================================
+   GIFTS
+================================================= */
+
+function gift(
+    title,
+    text
+){
+
+    showPopup(
+        title,
+        text
+    );
+
+
+    createHearts(15);
+
+}
+
+
+
+/* =================================================
+   FINAL SECRET
+================================================= */
+
+function finalSecret(){
+
+    document
+    .getElementById(
+        "almost"
+    )
+    .innerHTML =
+    "The secret is simple...<br><br>" +
+    "<strong>I choose you. ❤️</strong>";
+
+
+    createHearts(40);
+
+    createPetals(20);
+
+}
+
+
+
+/* =================================================
+   POPUP
+================================================= */
+
+function showPopup(
+    title,
+    text
+){
+
+    document
+    .getElementById(
+        "popupTitle"
+    )
+    .textContent =
+    title;
+
+
+    document
+    .getElementById(
+        "popupText"
+    )
+    .textContent =
+    text;
+
+
+    document
+    .getElementById(
+        "popup"
+    )
+    .classList.add(
+        "show"
+    );
+
+}
+
+
+
+function closePopup(){
+
+    document
+    .getElementById(
+        "popup"
+    )
+    .classList.remove(
+        "show"
+    );
+
+}
+
+
+
+/* =================================================
+   HEARTS
+================================================= */
+
+function createHearts(
+    amount
+){
+
+    const hearts = [
+        "❤️",
+        "💖",
+        "💕",
+        "💗",
+        "💓",
+        "💘"
+    ];
+
+
+    for(
+        let i = 0;
+        i < amount;
+        i++
+    ){
+
+        const heart =
+        document.createElement(
+            "div"
         );
 
 
-    if(
-        isNaN(
-            d.getTime()
-        )
-    ){
+        heart.className =
+        "heart";
 
-        return dateString;
+
+        heart.textContent =
+        hearts[
+            Math.floor(
+                Math.random() *
+                hearts.length
+            )
+        ];
+
+
+        heart.style.left =
+        Math.random() *
+        100 +
+        "vw";
+
+
+        heart.style.fontSize =
+        (
+            15 +
+            Math.random() * 30
+        ) +
+        "px";
+
+
+        heart.style.animationDuration =
+        (
+            3 +
+            Math.random() * 4
+        ) +
+        "s";
+
+
+        document.body.appendChild(
+            heart
+        );
+
+
+        setTimeout(
+            function(){
+
+                heart.remove();
+
+            },
+            7500
+        );
 
     }
 
+}
 
-    return d.toLocaleDateString(
-        "en-IN",
-        {
-            day:"2-digit",
-            month:"long",
-            year:"numeric"
+
+
+/* =================================================
+   ROSE PETALS
+================================================= */
+
+function createPetals(
+    amount
+){
+
+    for(
+        let i = 0;
+        i < amount;
+        i++
+    ){
+
+        const petal =
+        document.createElement(
+            "div"
+        );
+
+
+        petal.className =
+        "heart";
+
+
+        petal.textContent =
+        "🌹";
+
+
+        petal.style.left =
+        Math.random() *
+        100 +
+        "vw";
+
+
+        petal.style.fontSize =
+        (
+            15 +
+            Math.random() * 20
+        ) +
+        "px";
+
+
+        petal.style.animationDuration =
+        (
+            4 +
+            Math.random() * 4
+        ) +
+        "s";
+
+
+        document.body.appendChild(
+            petal
+        );
+
+
+        setTimeout(
+            function(){
+
+                petal.remove();
+
+            },
+            8500
+        );
+
+    }
+
+}
+
+
+
+/* =================================================
+   AUTOMATIC HEARTS
+================================================= */
+
+setInterval(
+    function(){
+
+        if(
+            document
+            .getElementById(
+                "story"
+            )
+            .style.display ===
+            "block"
+        ){
+
+            createHearts(1);
+
         }
-    );
 
-}
-
-
-/* =====================================================
-   SHOW ERROR
-===================================================== */
-
-function showError(
-    msg
-){
-
-    loading.style.display =
-        "none";
-
-    passwordScreen.style.display =
-        "none";
-
-    content.style.display =
-        "none";
-
-    errorBox.style.display =
-        "flex";
-
-    errorMessage.textContent =
-        msg ||
-        "Surprise not found.";
-
-}
+    },
+    1200
+);
 
 
-/* =====================================================
-   OPEN LIGHTBOX
-===================================================== */
 
-function openLightbox(
-    url
-){
-
-    const lightbox =
-        document.getElementById(
-            "lightbox"
-        );
-
-    const lightboxImage =
-        document.getElementById(
-            "lightboxImage"
-        );
-
-    lightboxImage.src =
-        url;
-
-    lightbox.classList.add(
-        "show"
-    );
-
-}
-
-
-/* =====================================================
-   CLOSE LIGHTBOX
-===================================================== */
-
-function closeLightbox(){
-
-    const lightbox =
-        document.getElementById(
-            "lightbox"
-        );
-
-    lightbox.classList.remove(
-        "show"
-    );
-
-    document.getElementById(
-        "lightboxImage"
-    ).src = "";
-
-}
-
-
-/* =====================================================
-   ESC KEY
-===================================================== */
+/* =================================================
+   SPARKLES
+================================================= */
 
 document.addEventListener(
-    "keydown",
+    "click",
     function(event){
 
         if(
-            event.key === "Escape"
+            document
+            .getElementById(
+                "story"
+            )
+            .style.display !==
+            "block"
         ){
 
-            closeLightbox();
+            return;
+
+        }
+
+
+        for(
+            let i = 0;
+            i < 3;
+            i++
+        ){
+
+            const sparkle =
+            document.createElement(
+                "div"
+            );
+
+
+            sparkle.className =
+            "sparkle";
+
+
+            sparkle.textContent =
+            "✨";
+
+
+            sparkle.style.left =
+            (
+                event.clientX +
+                (Math.random() * 40 - 20)
+            ) +
+            "px";
+
+
+            sparkle.style.top =
+            (
+                event.clientY +
+                (Math.random() * 40 - 20)
+            ) +
+            "px";
+
+
+            document.body.appendChild(
+                sparkle
+            );
+
+
+            setTimeout(
+                function(){
+
+                    sparkle.remove();
+
+                },
+                800
+            );
 
         }
 
@@ -1428,9 +2782,199 @@ document.addEventListener(
 );
 
 
-/* =====================================================
+
+/* =================================================
+   COUNTER
+================================================= */
+
+function updateCounter(){
+
+    if(
+        !startDate ||
+        isNaN(
+            startDate.getTime()
+        )
+    ){
+
+        return;
+
+    }
+
+
+    const difference =
+    Math.max(
+        0,
+        new Date() -
+        startDate
+    );
+
+
+    const totalSeconds =
+    Math.floor(
+        difference /
+        1000
+    );
+
+
+    const totalMinutes =
+    Math.floor(
+        totalSeconds /
+        60
+    );
+
+
+    const totalHours =
+    Math.floor(
+        totalMinutes /
+        60
+    );
+
+
+    const days =
+    Math.floor(
+        totalHours /
+        24
+    );
+
+
+    const hours =
+    totalHours %
+    24;
+
+
+    const minutes =
+    totalMinutes %
+    60;
+
+
+    const seconds =
+    totalSeconds %
+    60;
+
+
+    document
+    .getElementById(
+        "days"
+    )
+    .textContent =
+    days;
+
+
+    document
+    .getElementById(
+        "hours"
+    )
+    .textContent =
+    hours;
+
+
+    document
+    .getElementById(
+        "minutes"
+    )
+    .textContent =
+    minutes;
+
+
+    document
+    .getElementById(
+        "seconds"
+    )
+    .textContent =
+    seconds;
+
+}
+
+
+setInterval(
+    updateCounter,
+    1000
+);
+
+
+
+/* =================================================
+   TYPEWRITER
+================================================= */
+
+function startTyping(){
+
+    const text =
+    "I made this little world just for you... ❤️";
+
+
+    const element =
+    document.getElementById(
+        "typing"
+    );
+
+
+    element.textContent =
+    "";
+
+
+    let index = 0;
+
+
+    const timer =
+    setInterval(
+        function(){
+
+            if(
+                index >=
+                text.length
+            ){
+
+                clearInterval(
+                    timer
+                );
+
+                return;
+
+            }
+
+
+            element.textContent +=
+            text.charAt(
+                index
+            );
+
+
+            index++;
+
+        },
+        60
+    );
+
+}
+
+
+
+/* =================================================
+   ESC
+================================================= */
+
+document.addEventListener(
+    "keydown",
+    function(event){
+
+        if(
+            event.key ===
+            "Escape"
+        ){
+
+            closePopup();
+
+        }
+
+    }
+);
+
+
+
+/* =================================================
    START
-===================================================== */
+================================================= */
 
 loadSurprise();
 
