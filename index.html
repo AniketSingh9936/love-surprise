@@ -1,137 +1,1219 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
 <title>LoveSurprise ❤️</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  min-height:100vh;display:flex;align-items:center;justify-content:center;
-  padding:20px;font-family:Arial,sans-serif;color:white;
-  background:radial-gradient(circle at top,#5d1740,#160713 55%,#050107);
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
-.card{
-  width:min(650px,100%);padding:30px;border-radius:28px;
-  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);
-  backdrop-filter:blur(20px);box-shadow:0 25px 70px rgba(0,0,0,.4);
-  text-align:center;
+
+body {
+
+    min-height: 100vh;
+
+    font-family: Arial, sans-serif;
+
+    background:
+        radial-gradient(
+            circle at top,
+            #5d1740,
+            #160713 55%,
+            #050107
+        );
+
+    color: white;
+
+    padding: 30px 15px;
+
 }
-h1{font-size:clamp(34px,8vw,58px);margin-bottom:12px}
-.subtitle{color:#e8cbd8;margin-bottom:25px}
-input,button{
-  width:100%;padding:15px;border-radius:15px;font-size:16px;
+
+.container {
+
+    width: min(800px, 100%);
+
+    margin: auto;
+
 }
-input{
-  border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.25);
-  color:white;outline:none;margin:10px 0 12px;
+
+.card {
+
+    background: rgba(255,255,255,.08);
+
+    border:
+        1px solid
+        rgba(255,255,255,.15);
+
+    backdrop-filter: blur(20px);
+
+    border-radius: 25px;
+
+    padding: 30px;
+
+    box-shadow:
+        0 25px 70px
+        rgba(0,0,0,.35);
+
+    text-align: center;
+
 }
-button{
-  border:0;cursor:pointer;color:white;font-weight:bold;
-  background:linear-gradient(135deg,#ff4f91,#a72862);
-  box-shadow:0 15px 35px rgba(255,50,130,.25);
+
+.loading {
+
+    min-height: 400px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-direction: column;
+
+    gap: 15px;
+
+    font-size: 18px;
+
 }
-.message{
-  margin-top:25px;padding:25px;border-radius:20px;
-  background:rgba(255,255,255,.06);line-height:1.8;
-  font-size:18px;white-space:pre-wrap;
+
+.loading-heart {
+
+    font-size: 55px;
+
+    animation: pulse 1.2s infinite;
+
 }
-.hidden{display:none}
-.error{margin-top:15px;color:#ffb4c2}
-.meta{margin-top:20px;color:#cdaebe;font-size:14px}
+
+@keyframes pulse {
+
+    0%,100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+
+}
+
+.error {
+
+    min-height: 300px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-direction: column;
+
+    gap: 20px;
+
+}
+
+.error-heart {
+
+    font-size: 60px;
+
+}
+
+.title {
+
+    font-size:
+        clamp(25px,6vw,38px);
+
+    margin-bottom: 25px;
+
+    line-height: 1.3;
+
+}
+
+.title small {
+
+    font-size: 18px;
+
+}
+
+.message {
+
+    background:
+        rgba(255,255,255,.08);
+
+    border-radius: 20px;
+
+    padding: 25px;
+
+    margin-bottom: 20px;
+
+    font-size: 18px;
+
+    line-height: 1.7;
+
+    white-space: pre-wrap;
+
+}
+
+.date {
+
+    color: #e8cbd8;
+
+    margin-top: 20px;
+
+    font-size: 15px;
+
+}
+
+.creator {
+
+    color: #ffb3d0;
+
+}
+
+.photo-section {
+
+    margin-top: 30px;
+
+}
+
+.photo-heading {
+
+    font-size: 22px;
+
+    margin-bottom: 18px;
+
+}
+
+.photo-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap: 15px;
+
+}
+
+.photo-card {
+
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 18px;
+
+    background: #140912;
+
+    border:
+        1px solid
+        rgba(255,255,255,.15);
+
+    cursor: pointer;
+
+    min-height: 200px;
+
+}
+
+.photo-card img {
+
+    width: 100%;
+
+    height: 300px;
+
+    display: block;
+
+    object-fit: cover;
+
+    transition: .3s;
+
+}
+
+.photo-card:hover img {
+
+    transform: scale(1.04);
+
+}
+
+.photo-error {
+
+    min-height: 200px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+
+    color: #ff9fbd;
+
+    text-align: center;
+
+}
+
+.no-photos {
+
+    color: #cdaebe;
+
+    padding: 20px;
+
+}
+
+.lightbox {
+
+    position: fixed;
+
+    inset: 0;
+
+    background:
+        rgba(0,0,0,.92);
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    z-index: 9999;
+
+    padding: 20px;
+
+}
+
+.lightbox.show {
+
+    display: flex;
+
+}
+
+.lightbox img {
+
+    max-width: 95vw;
+
+    max-height: 90vh;
+
+    object-fit: contain;
+
+    border-radius: 15px;
+
+}
+
+.close {
+
+    position: absolute;
+
+    top: 20px;
+
+    right: 25px;
+
+    font-size: 35px;
+
+    cursor: pointer;
+
+    color: white;
+
+}
+
+@media(max-width:600px) {
+
+    body {
+        padding: 15px 10px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .photo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .photo-card img {
+        height: 350px;
+    }
+
+}
+
 </style>
+
 </head>
+
+
 <body>
-<div class="card">
-  <div id="loading">
-    <h1>💌 LoveSurprise</h1>
-    <p class="subtitle">Loading your surprise...</p>
-  </div>
 
-  <div id="passwordBox" class="hidden">
-    <h1>🔐</h1>
-    <h2 id="recipientTitle">A surprise for you ❤️</h2>
-    <p class="subtitle">Enter the secret password to open it.</p>
-    <input id="password" type="password" placeholder="Secret password">
-    <button onclick="openSurprise()">💖 OPEN MY SURPRISE</button>
-    <p id="error" class="error"></p>
-  </div>
 
-  <div id="surpriseBox" class="hidden">
-    <h1>💖</h1>
-    <h2 id="greeting"></h2>
-    <div id="message" class="message"></div>
-    <div id="meta" class="meta"></div>
-  </div>
+<div class="container">
+
+
+    <!-- LOADING -->
+
+    <div
+        id="loading"
+        class="card loading"
+    >
+
+        <div class="loading-heart">
+            ❤️
+        </div>
+
+        <div>
+            Opening your surprise...
+        </div>
+
+    </div>
+
+
+    <!-- CONTENT -->
+
+    <div
+        id="content"
+        class="card"
+        style="display:none;"
+    >
+
+        <div class="title">
+
+            💖✨
+
+            <br>
+
+            <span id="recipientName"></span>
+
+            <br>
+
+            <small>
+                with love from
+            </small>
+
+            <br>
+
+            <span
+                id="creatorName"
+                class="creator"
+            ></span>
+
+            ❤️
+
+        </div>
+
+
+        <!-- MESSAGE -->
+
+        <div
+            id="message"
+            class="message"
+        ></div>
+
+
+        <!-- PHOTOS -->
+
+        <div
+            id="photoSection"
+            class="photo-section"
+            style="display:none;"
+        >
+
+            <div class="photo-heading">
+
+                📸 Our Memories ❤️
+
+            </div>
+
+
+            <div
+                id="photoGrid"
+                class="photo-grid"
+            ></div>
+
+        </div>
+
+
+        <!-- DATE -->
+
+        <div
+            id="date"
+            class="date"
+        ></div>
+
+
+    </div>
+
+
+    <!-- ERROR -->
+
+    <div
+        id="error"
+        class="card error"
+        style="display:none;"
+    >
+
+        <div class="error-heart">
+            💔
+        </div>
+
+        <div id="errorMessage">
+            Surprise not found.
+        </div>
+
+    </div>
+
+
 </div>
 
+
+<!-- IMAGE LIGHTBOX -->
+
+<div
+    id="lightbox"
+    class="lightbox"
+    onclick="closeLightbox()"
+>
+
+    <div
+        class="close"
+        onclick="closeLightbox()"
+    >
+        ×
+    </div>
+
+    <img
+        id="lightboxImage"
+        src=""
+        alt="Memory"
+        onclick="event.stopPropagation()"
+    >
+
+</div>
+
+
 <script>
-const SUPABASE_URL = "https://cklpqbbougwqbwlxuago.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_3Yr2W-mxT300sViU6z5tyA_kzO7Q9DN";
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-let surprise = null;
 
-function getSlug(){
-  const params = new URLSearchParams(window.location.search);
-  return params.get("id");
+/* =====================================================
+   SUPABASE CONNECTION
+===================================================== */
+
+const SUPABASE_URL =
+    "https://cklpqbbougwqbwlxuago.supabase.co";
+
+
+const SUPABASE_PUBLISHABLE_KEY =
+    "sb_publishable_3Yr2W-mxT300sViU6z5tyA_kzO7Q9DN";
+
+
+const supabaseClient =
+    window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_PUBLISHABLE_KEY
+    );
+
+
+/* =====================================================
+   GET SURPRISE ID FROM URL
+===================================================== */
+
+const params =
+    new URLSearchParams(
+        window.location.search
+    );
+
+
+const slug =
+    params.get("id");
+
+
+console.log("SURPRISE ID:", slug);
+
+
+/* =====================================================
+   ELEMENTS
+===================================================== */
+
+const loading =
+    document.getElementById("loading");
+
+
+const content =
+    document.getElementById("content");
+
+
+const errorBox =
+    document.getElementById("error");
+
+
+const errorMessage =
+    document.getElementById("errorMessage");
+
+
+const recipientName =
+    document.getElementById("recipientName");
+
+
+const creatorName =
+    document.getElementById("creatorName");
+
+
+const message =
+    document.getElementById("message");
+
+
+const date =
+    document.getElementById("date");
+
+
+const photoSection =
+    document.getElementById("photoSection");
+
+
+const photoGrid =
+    document.getElementById("photoGrid");
+
+
+/* =====================================================
+   LOAD SURPRISE
+===================================================== */
+
+async function loadSurprise() {
+
+    if (!slug) {
+
+        showError(
+            "No surprise ID was provided."
+        );
+
+        return;
+    }
+
+
+    try {
+
+        console.log(
+            "Loading surprise:",
+            slug
+        );
+
+
+        const {
+            data,
+            error
+        } = await supabaseClient
+
+            .from("surprises")
+
+            .select(`
+                id,
+                slug,
+                recipient_name,
+                creator_name,
+                main_message,
+                relationship_date,
+                photo_urls,
+                theme,
+                is_published
+            `)
+
+            .eq(
+                "slug",
+                slug
+            )
+
+            .eq(
+                "is_published",
+                true
+            )
+
+            .maybeSingle();
+
+
+        console.log(
+            "SUPABASE DATA:",
+            data
+        );
+
+        console.log(
+            "SUPABASE ERROR:",
+            error
+        );
+
+
+        if (error) {
+
+            console.error(
+                "Supabase error:",
+                error
+            );
+
+            showError(
+                error.message
+            );
+
+            return;
+        }
+
+
+        if (!data) {
+
+            showError(
+                "Surprise not found."
+            );
+
+            return;
+        }
+
+
+        /* =================================================
+           BASIC DATA
+        ================================================= */
+
+        recipientName.textContent =
+            data.recipient_name ||
+            "You";
+
+
+        creatorName.textContent =
+            data.creator_name ||
+            "Someone special";
+
+
+        message.textContent =
+            data.main_message ||
+            "";
+
+
+        /* =================================================
+           DATE
+        ================================================= */
+
+        if (data.relationship_date) {
+
+            const formattedDate =
+                formatDate(
+                    data.relationship_date
+                );
+
+
+            date.textContent =
+                "A special date: " +
+                formattedDate;
+
+        } else {
+
+            date.style.display =
+                "none";
+
+        }
+
+
+        /* =================================================
+           PHOTOS
+        ================================================= */
+
+        loadPhotos(
+            data.photo_urls
+        );
+
+
+        /* =================================================
+           SHOW CONTENT
+        ================================================= */
+
+        loading.style.display =
+            "none";
+
+
+        content.style.display =
+            "block";
+
+
+    }
+
+    catch (err) {
+
+        console.error(
+            "Unexpected error:",
+            err
+        );
+
+
+        showError(
+            err.message ||
+            "Something went wrong."
+        );
+
+    }
+
 }
 
-async function loadSurprise(){
-  const slug = getSlug();
 
-  if(!slug){
-    document.getElementById("loading").innerHTML =
-      "<h1>💔</h1><p class='subtitle'>No surprise ID was provided.</p>";
-    return;
-  }
+/* =====================================================
+   LOAD PHOTOS
+===================================================== */
 
-  const {data,error} = await supabaseClient
-    .from("surprises")
-    .select("slug,recipient_name,creator_name,main_message,secret_password,relationship_date")
-    .eq("slug",slug)
-    .eq("is_published",true)
-    .maybeSingle();
+function loadPhotos(photoUrls) {
 
-  if(error || !data){
-    document.getElementById("loading").innerHTML =
-      "<h1>💔</h1><p class='subtitle'>Surprise not found.</p>";
-    return;
-  }
+    console.log(
+        "RAW PHOTO URLS:",
+        photoUrls
+    );
 
-  surprise = data;
-  document.getElementById("loading").classList.add("hidden");
-  document.getElementById("passwordBox").classList.remove("hidden");
-  document.getElementById("recipientTitle").textContent =
-    `A surprise for ${data.recipient_name} ❤️`;
+    console.log(
+        "PHOTO URL TYPE:",
+        typeof photoUrls
+    );
+
+
+    photoGrid.innerHTML = "";
+
+
+    /* -----------------------------------------------
+       IF NULL / EMPTY
+    ------------------------------------------------ */
+
+    if (
+        photoUrls === null ||
+        photoUrls === undefined ||
+        photoUrls === ""
+    ) {
+
+        console.log(
+            "No photo URLs found."
+        );
+
+        photoSection.style.display =
+            "none";
+
+        return;
+    }
+
+
+    /* -----------------------------------------------
+       IF JSON STRING
+    ------------------------------------------------ */
+
+    if (
+        typeof photoUrls === "string"
+    ) {
+
+        try {
+
+            const parsed =
+                JSON.parse(photoUrls);
+
+            photoUrls =
+                parsed;
+
+            console.log(
+                "Parsed photo URLs:",
+                photoUrls
+            );
+
+        }
+
+        catch (e) {
+
+            console.log(
+                "Not JSON string."
+            );
+
+
+            /*
+             * If it is directly a URL
+             */
+
+            if (
+                photoUrls.startsWith("http")
+            ) {
+
+                photoUrls = [
+                    photoUrls
+                ];
+
+            }
+
+            else {
+
+                photoUrls = [];
+
+            }
+
+        }
+
+    }
+
+
+    /* -----------------------------------------------
+       IF SINGLE OBJECT
+    ------------------------------------------------ */
+
+    if (
+        !Array.isArray(photoUrls) &&
+        typeof photoUrls === "object"
+    ) {
+
+        photoUrls = [
+            photoUrls
+        ];
+
+    }
+
+
+    /* -----------------------------------------------
+       CHECK ARRAY
+    ------------------------------------------------ */
+
+    if (
+        !Array.isArray(photoUrls) ||
+        photoUrls.length === 0
+    ) {
+
+        console.log(
+            "No photos available."
+        );
+
+        photoSection.style.display =
+            "none";
+
+        return;
+
+    }
+
+
+    console.log(
+        "TOTAL PHOTOS:",
+        photoUrls.length
+    );
+
+
+    photoSection.style.display =
+        "block";
+
+
+    /* -----------------------------------------------
+       CREATE EACH PHOTO
+    ------------------------------------------------ */
+
+    photoUrls.forEach(
+        function(photo, index) {
+
+
+            let url = photo;
+
+
+            /*
+             * If photo is object
+             */
+
+            if (
+                typeof photo === "object" &&
+                photo !== null
+            ) {
+
+                url =
+                    photo.url ||
+                    photo.publicUrl ||
+                    photo.public_url ||
+                    photo.path ||
+                    photo.src ||
+                    "";
+
+            }
+
+
+            if (!url) {
+
+                console.log(
+                    "Invalid photo:",
+                    photo
+                );
+
+                return;
+
+            }
+
+
+            console.log(
+                "IMAGE URL:",
+                url
+            );
+
+
+            /* ---------------------------------------
+               CARD
+            --------------------------------------- */
+
+            const photoCard =
+                document.createElement(
+                    "div"
+                );
+
+
+            photoCard.className =
+                "photo-card";
+
+
+            /* ---------------------------------------
+               IMAGE
+            --------------------------------------- */
+
+            const img =
+                document.createElement(
+                    "img"
+                );
+
+
+            img.src =
+                url;
+
+
+            img.alt =
+                "Memory " +
+                (index + 1);
+
+
+            img.loading =
+                "lazy";
+
+
+            /* ---------------------------------------
+               IMAGE SUCCESS
+            --------------------------------------- */
+
+            img.onload =
+                function() {
+
+                    console.log(
+                        "IMAGE LOADED:",
+                        url
+                    );
+
+                };
+
+
+            /* ---------------------------------------
+               IMAGE ERROR
+            --------------------------------------- */
+
+            img.onerror =
+                function() {
+
+                    console.error(
+                        "IMAGE FAILED:",
+                        url
+                    );
+
+
+                    photoCard.innerHTML = `
+
+                        <div class="photo-error">
+
+                            ❤️
+
+                            <br><br>
+
+                            Image could not be loaded.
+
+                        </div>
+
+                    `;
+
+                };
+
+
+            /* ---------------------------------------
+               CLICK → LIGHTBOX
+            --------------------------------------- */
+
+            img.onclick =
+                function() {
+
+                    openLightbox(
+                        url
+                    );
+
+                };
+
+
+            photoCard.appendChild(
+                img
+            );
+
+
+            photoGrid.appendChild(
+                photoCard
+            );
+
+        }
+    );
+
 }
 
-function openSurprise(){
-  const entered = document.getElementById("password").value;
-  const error = document.getElementById("error");
 
-  if(entered !== surprise.secret_password){
-    error.textContent = "Wrong password. Try again ❤️";
-    return;
-  }
+/* =====================================================
+   FORMAT DATE
+===================================================== */
 
-  error.textContent = "";
-  document.getElementById("passwordBox").classList.add("hidden");
-  document.getElementById("surpriseBox").classList.remove("hidden");
+function formatDate(
+    dateString
+) {
 
-  document.getElementById("greeting").textContent =
-    `For ${surprise.recipient_name}, with love from ${surprise.creator_name} ❤️`;
+    const d =
+        new Date(
+            dateString +
+            "T00:00:00"
+        );
 
-  document.getElementById("message").textContent = surprise.main_message;
 
-  document.getElementById("meta").textContent =
-    surprise.relationship_date
-      ? `A special date: ${surprise.relationship_date}`
-      : "Made with LoveSurprise 💕";
+    if (
+        isNaN(
+            d.getTime()
+        )
+    ) {
+
+        return dateString;
+
+    }
+
+
+    return d.toLocaleDateString(
+        "en-IN",
+        {
+            day: "2-digit",
+            month: "long",
+            year: "numeric"
+        }
+    );
+
 }
+
+
+/* =====================================================
+   SHOW ERROR
+===================================================== */
+
+function showError(
+    msg
+) {
+
+    loading.style.display =
+        "none";
+
+
+    content.style.display =
+        "none";
+
+
+    errorBox.style.display =
+        "flex";
+
+
+    errorMessage.textContent =
+        msg ||
+        "Surprise not found.";
+
+}
+
+
+/* =====================================================
+   OPEN LIGHTBOX
+===================================================== */
+
+function openLightbox(
+    url
+) {
+
+    const lightbox =
+        document.getElementById(
+            "lightbox"
+        );
+
+
+    const lightboxImage =
+        document.getElementById(
+            "lightboxImage"
+        );
+
+
+    lightboxImage.src =
+        url;
+
+
+    lightbox.classList.add(
+        "show"
+    );
+
+}
+
+
+/* =====================================================
+   CLOSE LIGHTBOX
+===================================================== */
+
+function closeLightbox() {
+
+    const lightbox =
+        document.getElementById(
+            "lightbox"
+        );
+
+
+    lightbox.classList.remove(
+        "show"
+    );
+
+
+    document.getElementById(
+        "lightboxImage"
+    ).src = "";
+
+}
+
+
+/* =====================================================
+   ESC KEY
+===================================================== */
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (
+            event.key === "Escape"
+        ) {
+
+            closeLightbox();
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   START
+===================================================== */
 
 loadSurprise();
+
+
 </script>
+
+
 </body>
+
 </html>
