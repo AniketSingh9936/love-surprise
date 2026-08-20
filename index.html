@@ -5,10 +5,7 @@
 
 <meta charset="UTF-8">
 
-<meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>LoveSurprise ❤️</title>
 
@@ -16,17 +13,15 @@
 
 <style>
 
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
 }
 
-body {
-
-    min-height: 100vh;
-
-    font-family: Arial, sans-serif;
+body{
+    min-height:100vh;
+    font-family:Arial,sans-serif;
 
     background:
         radial-gradient(
@@ -36,316 +31,429 @@ body {
             #050107
         );
 
-    color: white;
-
-    padding: 30px 15px;
-
+    color:white;
+    padding:30px 15px;
 }
 
-.container {
-
-    width: min(800px, 100%);
-
-    margin: auto;
-
+.container{
+    width:min(800px,100%);
+    margin:auto;
 }
 
-.card {
-
-    background: rgba(255,255,255,.08);
+.card{
+    background:rgba(255,255,255,.08);
 
     border:
         1px solid
         rgba(255,255,255,.15);
 
-    backdrop-filter: blur(20px);
+    backdrop-filter:blur(20px);
 
-    border-radius: 25px;
+    border-radius:25px;
 
-    padding: 30px;
+    padding:30px;
 
     box-shadow:
         0 25px 70px
         rgba(0,0,0,.35);
 
-    text-align: center;
-
+    text-align:center;
 }
 
-.loading {
+/* ==============================
+   LOADING
+============================== */
 
-    min-height: 400px;
+.loading{
+    min-height:400px;
 
-    display: flex;
+    display:flex;
+    align-items:center;
+    justify-content:center;
 
-    align-items: center;
+    flex-direction:column;
 
-    justify-content: center;
+    gap:15px;
 
-    flex-direction: column;
-
-    gap: 15px;
-
-    font-size: 18px;
-
+    font-size:18px;
 }
 
-.loading-heart {
-
-    font-size: 55px;
-
-    animation: pulse 1.2s infinite;
-
+.loading-heart{
+    font-size:55px;
+    animation:pulse 1.2s infinite;
 }
 
-@keyframes pulse {
+@keyframes pulse{
 
-    0%,100% {
-        transform: scale(1);
+    0%,100%{
+        transform:scale(1);
     }
 
-    50% {
-        transform: scale(1.15);
+    50%{
+        transform:scale(1.15);
     }
 
 }
 
-.error {
+/* ==============================
+   PASSWORD SCREEN
+============================== */
 
-    min-height: 300px;
+.password-screen{
+    min-height:400px;
 
-    display: flex;
+    display:flex;
 
-    align-items: center;
+    align-items:center;
 
-    justify-content: center;
+    justify-content:center;
 
-    flex-direction: column;
+    flex-direction:column;
 
-    gap: 20px;
+    gap:18px;
+}
+
+.lock{
+    font-size:65px;
+
+    animation:pulse 1.5s infinite;
+}
+
+.password-title{
+    font-size:30px;
+    margin-bottom:5px;
+}
+
+.password-subtitle{
+    color:#e8cbd8;
+    line-height:1.6;
+    max-width:500px;
+}
+
+.password-box{
+    width:100%;
+    max-width:400px;
+
+    margin-top:10px;
+}
+
+.password-box input{
+
+    width:100%;
+
+    padding:16px 18px;
+
+    border-radius:15px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.2);
+
+    background:
+        rgba(0,0,0,.3);
+
+    color:white;
+
+    outline:none;
+
+    font-size:16px;
+
+    text-align:center;
 
 }
 
-.error-heart {
+.password-box input:focus{
 
-    font-size: 60px;
+    border-color:#ff6fa5;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(255,80,150,.12);
 
 }
 
-.title {
+.unlock-btn{
+
+    width:100%;
+
+    padding:16px;
+
+    margin-top:12px;
+
+    border:none;
+
+    border-radius:30px;
+
+    cursor:pointer;
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff4f91,
+            #a72862
+        );
+
+    box-shadow:
+        0 15px 35px
+        rgba(255,50,130,.25);
+
+    transition:.25s;
+
+}
+
+.unlock-btn:hover{
+    transform:translateY(-2px);
+}
+
+.unlock-btn:disabled{
+    opacity:.6;
+    cursor:not-allowed;
+}
+
+.password-error{
+
+    min-height:24px;
+
+    margin-top:12px;
+
+    color:#ff9fbd;
+
+    font-size:14px;
+
+}
+
+/* ==============================
+   MAIN CONTENT
+============================== */
+
+.title{
 
     font-size:
         clamp(25px,6vw,38px);
 
-    margin-bottom: 25px;
+    margin-bottom:25px;
 
-    line-height: 1.3;
-
+    line-height:1.3;
 }
 
-.title small {
-
-    font-size: 18px;
-
+.title small{
+    font-size:18px;
 }
 
-.message {
+.message{
 
     background:
         rgba(255,255,255,.08);
 
-    border-radius: 20px;
+    border-radius:20px;
 
-    padding: 25px;
+    padding:25px;
 
-    margin-bottom: 20px;
+    margin-bottom:20px;
 
-    font-size: 18px;
+    font-size:18px;
 
-    line-height: 1.7;
+    line-height:1.7;
 
-    white-space: pre-wrap;
-
+    white-space:pre-wrap;
 }
 
-.date {
+.date{
 
-    color: #e8cbd8;
+    color:#e8cbd8;
 
-    margin-top: 20px;
+    margin-top:20px;
 
-    font-size: 15px;
-
+    font-size:15px;
 }
 
-.creator {
-
-    color: #ffb3d0;
-
+.creator{
+    color:#ffb3d0;
 }
 
-.photo-section {
+/* ==============================
+   PHOTOS
+============================== */
 
-    margin-top: 30px;
-
+.photo-section{
+    margin-top:30px;
 }
 
-.photo-heading {
-
-    font-size: 22px;
-
-    margin-bottom: 18px;
-
+.photo-heading{
+    font-size:22px;
+    margin-bottom:18px;
 }
 
-.photo-grid {
+.photo-grid{
 
-    display: grid;
+    display:grid;
 
     grid-template-columns:
         repeat(2,1fr);
 
-    gap: 15px;
-
+    gap:15px;
 }
 
-.photo-card {
+.photo-card{
 
-    position: relative;
+    position:relative;
 
-    overflow: hidden;
+    overflow:hidden;
 
-    border-radius: 18px;
+    border-radius:18px;
 
-    background: #140912;
+    background:#140912;
 
     border:
         1px solid
         rgba(255,255,255,.15);
 
-    cursor: pointer;
+    cursor:pointer;
 
-    min-height: 200px;
-
+    min-height:200px;
 }
 
-.photo-card img {
+.photo-card img{
 
-    width: 100%;
+    width:100%;
 
-    height: 300px;
+    height:300px;
 
-    display: block;
+    display:block;
 
-    object-fit: cover;
+    object-fit:cover;
 
-    transition: .3s;
-
+    transition:.3s;
 }
 
-.photo-card:hover img {
-
-    transform: scale(1.04);
-
+.photo-card:hover img{
+    transform:scale(1.04);
 }
 
-.photo-error {
+.photo-error{
 
-    min-height: 200px;
+    min-height:200px;
 
-    display: flex;
+    display:flex;
 
-    align-items: center;
+    align-items:center;
 
-    justify-content: center;
+    justify-content:center;
 
-    padding: 20px;
+    padding:20px;
 
-    color: #ff9fbd;
+    color:#ff9fbd;
 
-    text-align: center;
-
+    text-align:center;
 }
 
-.no-photos {
+/* ==============================
+   ERROR
+============================== */
 
-    color: #cdaebe;
+.error{
 
-    padding: 20px;
+    min-height:300px;
 
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    flex-direction:column;
+
+    gap:20px;
 }
 
-.lightbox {
+.error-heart{
+    font-size:60px;
+}
 
-    position: fixed;
+/* ==============================
+   LIGHTBOX
+============================== */
 
-    inset: 0;
+.lightbox{
+
+    position:fixed;
+
+    inset:0;
 
     background:
         rgba(0,0,0,.92);
 
-    display: none;
+    display:none;
 
-    align-items: center;
+    align-items:center;
 
-    justify-content: center;
+    justify-content:center;
 
-    z-index: 9999;
+    z-index:9999;
 
-    padding: 20px;
-
+    padding:20px;
 }
 
-.lightbox.show {
-
-    display: flex;
-
+.lightbox.show{
+    display:flex;
 }
 
-.lightbox img {
+.lightbox img{
 
-    max-width: 95vw;
+    max-width:95vw;
 
-    max-height: 90vh;
+    max-height:90vh;
 
-    object-fit: contain;
+    object-fit:contain;
 
-    border-radius: 15px;
-
+    border-radius:15px;
 }
 
-.close {
+.close{
 
-    position: absolute;
+    position:absolute;
 
-    top: 20px;
+    top:20px;
 
-    right: 25px;
+    right:25px;
 
-    font-size: 35px;
+    font-size:35px;
 
-    cursor: pointer;
+    cursor:pointer;
 
-    color: white;
-
+    color:white;
 }
 
-@media(max-width:600px) {
+/* ==============================
+   MOBILE
+============================== */
 
-    body {
-        padding: 15px 10px;
+@media(max-width:600px){
+
+    body{
+        padding:15px 10px;
     }
 
-    .card {
-        padding: 20px;
+    .card{
+        padding:20px;
     }
 
-    .photo-grid {
-        grid-template-columns: 1fr;
+    .photo-grid{
+        grid-template-columns:1fr;
     }
 
-    .photo-card img {
-        height: 350px;
+    .photo-card img{
+        height:350px;
+    }
+
+    .password-title{
+        font-size:26px;
     }
 
 }
@@ -354,130 +462,182 @@ body {
 
 </head>
 
-
 <body>
-
 
 <div class="container">
 
 
-    <!-- LOADING -->
+<!-- ==============================
+     LOADING
+============================== -->
 
-    <div
-        id="loading"
-        class="card loading"
-    >
+<div
+    id="loading"
+    class="card loading"
+>
 
-        <div class="loading-heart">
-            ❤️
-        </div>
-
-        <div>
-            Opening your surprise...
-        </div>
-
+    <div class="loading-heart">
+        ❤️
     </div>
 
-
-    <!-- CONTENT -->
-
-    <div
-        id="content"
-        class="card"
-        style="display:none;"
-    >
-
-        <div class="title">
-
-            💖✨
-
-            <br>
-
-            <span id="recipientName"></span>
-
-            <br>
-
-            <small>
-                with love from
-            </small>
-
-            <br>
-
-            <span
-                id="creatorName"
-                class="creator"
-            ></span>
-
-            ❤️
-
-        </div>
-
-
-        <!-- MESSAGE -->
-
-        <div
-            id="message"
-            class="message"
-        ></div>
-
-
-        <!-- PHOTOS -->
-
-        <div
-            id="photoSection"
-            class="photo-section"
-            style="display:none;"
-        >
-
-            <div class="photo-heading">
-
-                📸 Our Memories ❤️
-
-            </div>
-
-
-            <div
-                id="photoGrid"
-                class="photo-grid"
-            ></div>
-
-        </div>
-
-
-        <!-- DATE -->
-
-        <div
-            id="date"
-            class="date"
-        ></div>
-
-
+    <div>
+        Opening your surprise...
     </div>
-
-
-    <!-- ERROR -->
-
-    <div
-        id="error"
-        class="card error"
-        style="display:none;"
-    >
-
-        <div class="error-heart">
-            💔
-        </div>
-
-        <div id="errorMessage">
-            Surprise not found.
-        </div>
-
-    </div>
-
 
 </div>
 
 
-<!-- IMAGE LIGHTBOX -->
+<!-- ==============================
+     PASSWORD SCREEN
+============================== -->
+
+<div
+    id="passwordScreen"
+    class="card password-screen"
+    style="display:none;"
+>
+
+    <div class="lock">
+        🔐
+    </div>
+
+    <div class="password-title">
+        A Secret Surprise ❤️
+    </div>
+
+    <div class="password-subtitle">
+        Someone special created this surprise just for you.
+        <br>
+        Enter the secret password to unlock it.
+    </div>
+
+    <div class="password-box">
+
+        <input
+            id="passwordInput"
+            type="password"
+            placeholder="Enter secret password"
+            autocomplete="off"
+        >
+
+        <button
+            id="unlockBtn"
+            class="unlock-btn"
+            onclick="unlockSurprise()"
+        >
+            ❤️ UNLOCK SURPRISE
+        </button>
+
+        <div
+            id="passwordError"
+            class="password-error"
+        ></div>
+
+    </div>
+
+</div>
+
+
+<!-- ==============================
+     CONTENT
+============================== -->
+
+<div
+    id="content"
+    class="card"
+    style="display:none;"
+>
+
+    <div class="title">
+
+        💖✨
+
+        <br>
+
+        <span id="recipientName"></span>
+
+        <br>
+
+        <small>
+            with love from
+        </small>
+
+        <br>
+
+        <span
+            id="creatorName"
+            class="creator"
+        ></span>
+
+        ❤️
+
+    </div>
+
+
+    <!-- MESSAGE -->
+
+    <div
+        id="message"
+        class="message"
+    ></div>
+
+
+    <!-- PHOTOS -->
+
+    <div
+        id="photoSection"
+        class="photo-section"
+        style="display:none;"
+    >
+
+        <div class="photo-heading">
+            📸 Our Memories ❤️
+        </div>
+
+        <div
+            id="photoGrid"
+            class="photo-grid"
+        ></div>
+
+    </div>
+
+
+    <!-- DATE -->
+
+    <div
+        id="date"
+        class="date"
+    ></div>
+
+</div>
+
+
+<!-- ==============================
+     ERROR
+============================== -->
+
+<div
+    id="error"
+    class="card error"
+    style="display:none;"
+>
+
+    <div class="error-heart">
+        💔
+    </div>
+
+    <div id="errorMessage">
+        Surprise not found.
+    </div>
+
+</div>
+
+</div>
+
+
+<!-- ==============================
+     LIGHTBOX
+============================== -->
 
 <div
     id="lightbox"
@@ -504,7 +664,6 @@ body {
 
 <script>
 
-
 /* =====================================================
    SUPABASE CONNECTION
 ===================================================== */
@@ -512,10 +671,8 @@ body {
 const SUPABASE_URL =
     "https://cklpqbbougwqbwlxuago.supabase.co";
 
-
 const SUPABASE_PUBLISHABLE_KEY =
     "sb_publishable_3Yr2W-mxT300sViU6z5tyA_kzO7Q9DN";
-
 
 const supabaseClient =
     window.supabase.createClient(
@@ -525,7 +682,7 @@ const supabaseClient =
 
 
 /* =====================================================
-   GET SURPRISE ID FROM URL
+   GET SURPRISE ID
 ===================================================== */
 
 const params =
@@ -533,12 +690,13 @@ const params =
         window.location.search
     );
 
-
 const slug =
     params.get("id");
 
-
-console.log("SURPRISE ID:", slug);
+console.log(
+    "SURPRISE ID:",
+    slug
+);
 
 
 /* =====================================================
@@ -548,50 +706,60 @@ console.log("SURPRISE ID:", slug);
 const loading =
     document.getElementById("loading");
 
+const passwordScreen =
+    document.getElementById("passwordScreen");
+
+const passwordInput =
+    document.getElementById("passwordInput");
+
+const unlockBtn =
+    document.getElementById("unlockBtn");
+
+const passwordError =
+    document.getElementById("passwordError");
 
 const content =
     document.getElementById("content");
 
-
 const errorBox =
     document.getElementById("error");
-
 
 const errorMessage =
     document.getElementById("errorMessage");
 
-
 const recipientName =
     document.getElementById("recipientName");
-
 
 const creatorName =
     document.getElementById("creatorName");
 
-
 const message =
     document.getElementById("message");
-
 
 const date =
     document.getElementById("date");
 
-
 const photoSection =
     document.getElementById("photoSection");
-
 
 const photoGrid =
     document.getElementById("photoGrid");
 
 
 /* =====================================================
+   STORE SURPRISE DATA
+===================================================== */
+
+let surpriseData = null;
+
+
+/* =====================================================
    LOAD SURPRISE
 ===================================================== */
 
-async function loadSurprise() {
+async function loadSurprise(){
 
-    if (!slug) {
+    if(!slug){
 
         showError(
             "No surprise ID was provided."
@@ -600,44 +768,39 @@ async function loadSurprise() {
         return;
     }
 
-
-    try {
+    try{
 
         console.log(
             "Loading surprise:",
             slug
         );
 
-
         const {
             data,
             error
-        } = await supabaseClient
-
+        } =
+        await supabaseClient
             .from("surprises")
-
             .select(`
                 id,
                 slug,
                 recipient_name,
                 creator_name,
                 main_message,
+                secret_password,
                 relationship_date,
                 photo_urls,
                 theme,
                 is_published
             `)
-
             .eq(
                 "slug",
                 slug
             )
-
             .eq(
                 "is_published",
                 true
             )
-
             .maybeSingle();
 
 
@@ -652,7 +815,7 @@ async function loadSurprise() {
         );
 
 
-        if (error) {
+        if(error){
 
             console.error(
                 "Supabase error:",
@@ -667,7 +830,7 @@ async function loadSurprise() {
         }
 
 
-        if (!data) {
+        if(!data){
 
             showError(
                 "Surprise not found."
@@ -677,79 +840,41 @@ async function loadSurprise() {
         }
 
 
-        /* =================================================
-           BASIC DATA
-        ================================================= */
+        /*
+           Store data.
+           We DO NOT show the surprise yet.
+        */
 
-        recipientName.textContent =
-            data.recipient_name ||
-            "You";
-
-
-        creatorName.textContent =
-            data.creator_name ||
-            "Someone special";
+        surpriseData = data;
 
 
-        message.textContent =
-            data.main_message ||
-            "";
-
-
-        /* =================================================
-           DATE
-        ================================================= */
-
-        if (data.relationship_date) {
-
-            const formattedDate =
-                formatDate(
-                    data.relationship_date
-                );
-
-
-            date.textContent =
-                "A special date: " +
-                formattedDate;
-
-        } else {
-
-            date.style.display =
-                "none";
-
-        }
-
-
-        /* =================================================
-           PHOTOS
-        ================================================= */
-
-        loadPhotos(
-            data.photo_urls
-        );
-
-
-        /* =================================================
-           SHOW CONTENT
-        ================================================= */
+        /*
+           Hide loading.
+           Show password screen.
+        */
 
         loading.style.display =
             "none";
 
+        passwordScreen.style.display =
+            "flex";
 
-        content.style.display =
-            "block";
+
+        /*
+           Automatically focus password box.
+        */
+
+        passwordInput.focus();
 
 
     }
 
-    catch (err) {
+    catch(err){
 
         console.error(
             "Unexpected error:",
             err
         );
-
 
         showError(
             err.message ||
@@ -762,38 +887,214 @@ async function loadSurprise() {
 
 
 /* =====================================================
+   UNLOCK SURPRISE
+===================================================== */
+
+function unlockSurprise(){
+
+    if(!surpriseData){
+
+        passwordError.innerText =
+            "Surprise data is not loaded yet.";
+
+        return;
+    }
+
+
+    const enteredPassword =
+        passwordInput.value.trim();
+
+
+    if(!enteredPassword){
+
+        passwordError.innerText =
+            "Please enter the secret password ❤️";
+
+        return;
+    }
+
+
+    /*
+       Compare password.
+
+       Password is stored in Supabase
+       as secret_password.
+    */
+
+    if(
+        enteredPassword !==
+        String(
+            surpriseData.secret_password ||
+            "love"
+        )
+    ){
+
+        passwordError.innerText =
+            "Wrong password 💔 Try again.";
+
+        passwordInput.value = "";
+
+        passwordInput.focus();
+
+        return;
+    }
+
+
+    /*
+       PASSWORD CORRECT
+    */
+
+    passwordError.innerText =
+        "";
+
+    unlockBtn.disabled =
+        true;
+
+    unlockBtn.innerText =
+        "Opening your surprise... ❤️";
+
+
+    /*
+       Small animation delay
+       makes unlock feel smoother.
+    */
+
+    setTimeout(
+        function(){
+
+            showSurprise();
+
+        },
+        500
+    );
+
+}
+
+
+/* =====================================================
+   ENTER KEY SUPPORT
+===================================================== */
+
+passwordInput.addEventListener(
+    "keydown",
+    function(event){
+
+        if(
+            event.key === "Enter"
+        ){
+
+            unlockSurprise();
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   SHOW SURPRISE
+===================================================== */
+
+function showSurprise(){
+
+    if(!surpriseData){
+        return;
+    }
+
+
+    /*
+       BASIC DATA
+    */
+
+    recipientName.textContent =
+        surpriseData.recipient_name ||
+        "You";
+
+
+    creatorName.textContent =
+        surpriseData.creator_name ||
+        "Someone special";
+
+
+    message.textContent =
+        surpriseData.main_message ||
+        "";
+
+
+    /*
+       DATE
+    */
+
+    if(
+        surpriseData.relationship_date
+    ){
+
+        date.textContent =
+            "A special date: " +
+            formatDate(
+                surpriseData.relationship_date
+            );
+
+        date.style.display =
+            "block";
+
+    }
+    else{
+
+        date.style.display =
+            "none";
+
+    }
+
+
+    /*
+       PHOTOS
+    */
+
+    loadPhotos(
+        surpriseData.photo_urls
+    );
+
+
+    /*
+       HIDE PASSWORD
+       SHOW CONTENT
+    */
+
+    passwordScreen.style.display =
+        "none";
+
+    content.style.display =
+        "block";
+
+}
+
+
+/* =====================================================
    LOAD PHOTOS
 ===================================================== */
 
-function loadPhotos(photoUrls) {
+function loadPhotos(photoUrls){
 
     console.log(
         "RAW PHOTO URLS:",
         photoUrls
     );
 
-    console.log(
-        "PHOTO URL TYPE:",
-        typeof photoUrls
-    );
+
+    photoGrid.innerHTML =
+        "";
 
 
-    photoGrid.innerHTML = "";
+    /*
+       NULL / EMPTY
+    */
 
-
-    /* -----------------------------------------------
-       IF NULL / EMPTY
-    ------------------------------------------------ */
-
-    if (
+    if(
         photoUrls === null ||
         photoUrls === undefined ||
         photoUrls === ""
-    ) {
-
-        console.log(
-            "No photo URLs found."
-        );
+    ){
 
         photoSection.style.display =
             "none";
@@ -802,51 +1103,37 @@ function loadPhotos(photoUrls) {
     }
 
 
-    /* -----------------------------------------------
-       IF JSON STRING
-    ------------------------------------------------ */
+    /*
+       JSON STRING
+    */
 
-    if (
-        typeof photoUrls === "string"
-    ) {
+    if(
+        typeof photoUrls ===
+        "string"
+    ){
 
-        try {
-
-            const parsed =
-                JSON.parse(photoUrls);
+        try{
 
             photoUrls =
-                parsed;
-
-            console.log(
-                "Parsed photo URLs:",
-                photoUrls
-            );
+                JSON.parse(
+                    photoUrls
+                );
 
         }
+        catch(e){
 
-        catch (e) {
-
-            console.log(
-                "Not JSON string."
-            );
-
-
-            /*
-             * If it is directly a URL
-             */
-
-            if (
-                photoUrls.startsWith("http")
-            ) {
+            if(
+                photoUrls.startsWith(
+                    "http"
+                )
+            ){
 
                 photoUrls = [
                     photoUrls
                 ];
 
             }
-
-            else {
+            else{
 
                 photoUrls = [];
 
@@ -857,14 +1144,15 @@ function loadPhotos(photoUrls) {
     }
 
 
-    /* -----------------------------------------------
-       IF SINGLE OBJECT
-    ------------------------------------------------ */
+    /*
+       OBJECT
+    */
 
-    if (
+    if(
         !Array.isArray(photoUrls) &&
-        typeof photoUrls === "object"
-    ) {
+        typeof photoUrls ===
+        "object"
+    ){
 
         photoUrls = [
             photoUrls
@@ -873,56 +1161,46 @@ function loadPhotos(photoUrls) {
     }
 
 
-    /* -----------------------------------------------
+    /*
        CHECK ARRAY
-    ------------------------------------------------ */
+    */
 
-    if (
+    if(
         !Array.isArray(photoUrls) ||
         photoUrls.length === 0
-    ) {
-
-        console.log(
-            "No photos available."
-        );
+    ){
 
         photoSection.style.display =
             "none";
 
         return;
-
     }
-
-
-    console.log(
-        "TOTAL PHOTOS:",
-        photoUrls.length
-    );
 
 
     photoSection.style.display =
         "block";
 
 
-    /* -----------------------------------------------
-       CREATE EACH PHOTO
-    ------------------------------------------------ */
+    /*
+       CREATE PHOTO CARDS
+    */
 
     photoUrls.forEach(
-        function(photo, index) {
+        function(photo,index){
 
-
-            let url = photo;
+            let url =
+                photo;
 
 
             /*
-             * If photo is object
-             */
+               Handle object format
+            */
 
-            if (
-                typeof photo === "object" &&
+            if(
+                typeof photo ===
+                "object" &&
                 photo !== null
-            ) {
+            ){
 
                 url =
                     photo.url ||
@@ -935,112 +1213,64 @@ function loadPhotos(photoUrls) {
             }
 
 
-            if (!url) {
-
-                console.log(
-                    "Invalid photo:",
-                    photo
-                );
-
+            if(!url){
                 return;
-
             }
 
-
-            console.log(
-                "IMAGE URL:",
-                url
-            );
-
-
-            /* ---------------------------------------
-               CARD
-            --------------------------------------- */
 
             const photoCard =
                 document.createElement(
                     "div"
                 );
 
-
             photoCard.className =
                 "photo-card";
 
-
-            /* ---------------------------------------
-               IMAGE
-            --------------------------------------- */
 
             const img =
                 document.createElement(
                     "img"
                 );
 
-
             img.src =
                 url;
-
 
             img.alt =
                 "Memory " +
                 (index + 1);
 
-
             img.loading =
                 "lazy";
 
 
-            /* ---------------------------------------
-               IMAGE SUCCESS
-            --------------------------------------- */
-
-            img.onload =
-                function() {
-
-                    console.log(
-                        "IMAGE LOADED:",
-                        url
-                    );
-
-                };
-
-
-            /* ---------------------------------------
-               IMAGE ERROR
-            --------------------------------------- */
+            /*
+               Image error
+            */
 
             img.onerror =
-                function() {
+                function(){
 
                     console.error(
                         "IMAGE FAILED:",
                         url
                     );
 
-
                     photoCard.innerHTML = `
-
                         <div class="photo-error">
-
-                            ❤️
-
-                            <br><br>
-
+                            ❤️<br><br>
                             Image could not be loaded.
-
                         </div>
-
                     `;
 
                 };
 
 
-            /* ---------------------------------------
-               CLICK → LIGHTBOX
-            --------------------------------------- */
+            /*
+               Lightbox
+            */
 
             img.onclick =
-                function() {
+                function(){
 
                     openLightbox(
                         url
@@ -1052,7 +1282,6 @@ function loadPhotos(photoUrls) {
             photoCard.appendChild(
                 img
             );
-
 
             photoGrid.appendChild(
                 photoCard
@@ -1070,7 +1299,7 @@ function loadPhotos(photoUrls) {
 
 function formatDate(
     dateString
-) {
+){
 
     const d =
         new Date(
@@ -1079,11 +1308,11 @@ function formatDate(
         );
 
 
-    if (
+    if(
         isNaN(
             d.getTime()
         )
-    ) {
+    ){
 
         return dateString;
 
@@ -1093,9 +1322,9 @@ function formatDate(
     return d.toLocaleDateString(
         "en-IN",
         {
-            day: "2-digit",
-            month: "long",
-            year: "numeric"
+            day:"2-digit",
+            month:"long",
+            year:"numeric"
         }
     );
 
@@ -1108,19 +1337,19 @@ function formatDate(
 
 function showError(
     msg
-) {
+){
 
     loading.style.display =
         "none";
 
+    passwordScreen.style.display =
+        "none";
 
     content.style.display =
         "none";
 
-
     errorBox.style.display =
         "flex";
-
 
     errorMessage.textContent =
         msg ||
@@ -1135,23 +1364,20 @@ function showError(
 
 function openLightbox(
     url
-) {
+){
 
     const lightbox =
         document.getElementById(
             "lightbox"
         );
 
-
     const lightboxImage =
         document.getElementById(
             "lightboxImage"
         );
 
-
     lightboxImage.src =
         url;
-
 
     lightbox.classList.add(
         "show"
@@ -1164,18 +1390,16 @@ function openLightbox(
    CLOSE LIGHTBOX
 ===================================================== */
 
-function closeLightbox() {
+function closeLightbox(){
 
     const lightbox =
         document.getElementById(
             "lightbox"
         );
 
-
     lightbox.classList.remove(
         "show"
     );
-
 
     document.getElementById(
         "lightboxImage"
@@ -1190,11 +1414,11 @@ function closeLightbox() {
 
 document.addEventListener(
     "keydown",
-    function(event) {
+    function(event){
 
-        if (
+        if(
             event.key === "Escape"
-        ) {
+        ){
 
             closeLightbox();
 
@@ -1210,10 +1434,7 @@ document.addEventListener(
 
 loadSurprise();
 
-
 </script>
 
-
 </body>
-
 </html>
