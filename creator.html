@@ -155,10 +155,29 @@ button:disabled{
     box-shadow:none;
 }
 
+.whatsapp-btn{
+    margin-top:10px;
+    background:
+        linear-gradient(
+            135deg,
+            #25D366,
+            #128C7E
+        );
+
+    box-shadow:
+        0 15px 35px rgba(37,211,102,.20);
+}
+
 .small{
     color:#cdaebe;
     font-size:13px;
     margin-top:8px;
+}
+
+.link-label{
+    margin-top:15px;
+    color:#e8cbd8;
+    font-size:14px;
 }
 
 </style>
@@ -181,6 +200,8 @@ button:disabled{
 
     <div class="card">
 
+        <!-- RECIPIENT NAME -->
+
         <div class="field">
 
             <label>
@@ -194,6 +215,8 @@ button:disabled{
 
         </div>
 
+
+        <!-- CREATOR NAME -->
 
         <div class="field">
 
@@ -209,6 +232,8 @@ button:disabled{
         </div>
 
 
+        <!-- MESSAGE -->
+
         <div class="field">
 
             <label>
@@ -221,6 +246,8 @@ button:disabled{
 
         </div>
 
+
+        <!-- PASSWORD -->
 
         <div class="field">
 
@@ -236,6 +263,8 @@ button:disabled{
         </div>
 
 
+        <!-- DATE -->
+
         <div class="field">
 
             <label>
@@ -249,6 +278,8 @@ button:disabled{
         </div>
 
 
+        <!-- CREATE BUTTON -->
+
         <button
             id="createBtn"
             onclick="createSurprise()">
@@ -258,33 +289,48 @@ button:disabled{
         </button>
 
 
+        <!-- STATUS -->
+
         <div
             id="status"
             class="status">
         </div>
 
 
+        <!-- RESULT -->
+
         <div
             id="result"
             class="result">
 
             <strong>
-                🎉 Your surprise is ready!
+                🎉 Your surprise is ready! ❤️
             </strong>
 
             <p class="small">
-                Your unique surprise ID:
+                Share this link with your special person:
             </p>
 
+
             <input
-                id="surpriseId"
+                id="surpriseLink"
                 readonly>
+
 
             <button
                 class="copy-btn"
-                onclick="copyId()">
+                onclick="copyLink()">
 
-                📋 Copy Surprise ID
+                📋 Copy Surprise Link
+
+            </button>
+
+
+            <button
+                class="whatsapp-btn"
+                onclick="shareWhatsApp()">
+
+                💬 Share on WhatsApp
 
             </button>
 
@@ -327,7 +373,8 @@ function generateSlug(){
 
     let result = "";
 
-    for(let i=0;i<10;i++){
+
+    for(let i = 0; i < 10; i++){
 
         result +=
             characters.charAt(
@@ -338,6 +385,7 @@ function generateSlug(){
             );
 
     }
+
 
     return result;
 
@@ -394,7 +442,9 @@ async function createSurprise(){
         .getElementById("createBtn");
 
 
-    /* VALIDATION */
+    /* =================================================
+       VALIDATION
+    ================================================= */
 
     if(!recipient){
 
@@ -432,7 +482,9 @@ async function createSurprise(){
     }
 
 
-    /* BUTTON LOADING */
+    /* =================================================
+       BUTTON LOADING
+    ================================================= */
 
     button.disabled = true;
 
@@ -444,11 +496,27 @@ async function createSurprise(){
         "none";
 
 
+    /* Hide old result */
+
+    document
+        .getElementById("result")
+        .style.display =
+            "none";
+
+
     try{
+
+        /* =============================================
+           GENERATE UNIQUE SLUG
+        ============================================= */
 
         const slug =
             generateSlug();
 
+
+        /* =============================================
+           INSERT INTO SUPABASE
+        ============================================= */
 
         const {
             data,
@@ -489,6 +557,10 @@ async function createSurprise(){
         .single();
 
 
+        /* =============================================
+           ERROR
+        ============================================= */
+
         if(error){
 
             throw error;
@@ -496,13 +568,29 @@ async function createSurprise(){
         }
 
 
-        /* SUCCESS */
+        /* =============================================
+           CREATE SHAREABLE LINK
+        ============================================= */
+
+        const surpriseLink =
+            window.location.origin +
+            "/?id=" +
+            slug;
+
+
+        /* =============================================
+           SUCCESS MESSAGE
+        ============================================= */
 
         showStatus(
             "Surprise created successfully! ❤️",
             "success"
         );
 
+
+        /* =============================================
+           SHOW RESULT
+        ============================================= */
 
         document
             .getElementById("result")
@@ -511,14 +599,17 @@ async function createSurprise(){
 
 
         document
-            .getElementById("surpriseId")
+            .getElementById("surpriseLink")
             .value =
-                slug;
+                surpriseLink;
 
 
-    }catch(error){
+    }
+
+    catch(error){
 
         console.error(error);
+
 
         showStatus(
             "Something went wrong: " +
@@ -529,8 +620,13 @@ async function createSurprise(){
     }
 
 
+    /* =============================================
+       RESET BUTTON
+    ============================================= */
+
     button.disabled =
         false;
+
 
     button.innerText =
         "❤️ CREATE MY SURPRISE";
@@ -539,7 +635,7 @@ async function createSurprise(){
 
 
 /* =====================================================
-   STATUS
+   SHOW STATUS
 ===================================================== */
 
 function showStatus(
@@ -567,26 +663,79 @@ function showStatus(
 
 
 /* =====================================================
-   COPY ID
+   COPY SURPRISE LINK
 ===================================================== */
 
-async function copyId(){
+async function copyLink(){
 
     const input =
         document
-        .getElementById("surpriseId");
+        .getElementById("surpriseLink");
 
 
-    await navigator
-        .clipboard
-        .writeText(
-            input.value
+    const link =
+        input.value;
+
+
+    try{
+
+        await navigator
+            .clipboard
+            .writeText(link);
+
+
+        showStatus(
+            "Surprise link copied! ❤️",
+            "success"
         );
 
+    }
 
-    showStatus(
-        "Surprise ID copied! ❤️",
-        "success"
+    catch(error){
+
+        /* Fallback for browsers */
+
+        input.select();
+
+        document.execCommand("copy");
+
+
+        showStatus(
+            "Surprise link copied! ❤️",
+            "success"
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   WHATSAPP SHARE
+===================================================== */
+
+function shareWhatsApp(){
+
+    const link =
+        document
+        .getElementById("surpriseLink")
+        .value;
+
+
+    const text =
+        "I made a special surprise for you ❤️\n\n" +
+        "Open it here:\n" +
+        link;
+
+
+    const whatsappURL =
+        "https://wa.me/?text=" +
+        encodeURIComponent(text);
+
+
+    window.open(
+        whatsappURL,
+        "_blank"
     );
 
 }
